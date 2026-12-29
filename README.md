@@ -13,7 +13,9 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [bacs_battery](bacs_battery/) | BACS Battery Checks | `cmk_addons/plugins` |
 | [cppm](cppm/) | CPPM Checks | `cmk_addons/plugins` |
 | [dell_powervault_me4](dell_powervault_me4/) | Dell/EMC Powervault ME4 Storage Checks | `cmk_addons/plugins` |
+| [environmux_minilx](environmux_minilx/) | Environmux MiniLX | `cmk_addons/plugins` |
 | [extreme_hipath_wlc](extreme_hipath_wlc/) | Extreme HiPath WLC APs and Clients | `cmk_addons/plugins` |
+| [extreme_vsp_sensors](extreme_vsp_sensors/) | Extreme Networks VSP | `cmk_addons/plugins` |
 | [fail2ban](fail2ban/) | Fail2Ban Plugin | `cmk_addons/plugins` |
 | [fortigate_update](fortigate_update/) | Fortigate Update | `cmk_addons/plugins` |
 | [huawei_dorado](huawei_dorado/) | Huawei Dorado Storage Checks | `cmk_addons/plugins` |
