@@ -15,8 +15,10 @@
                 '3.3.2 - added option for certificate verification\n'
                 '3.4.0 - ported to CMK 2.3 API\n'
                 '3.4.3 - bug fix for passwords from password store - thx '
-                'aeckstein\n',
- 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master/check%20plugins%202.3/dell_powervault_me4',
+                'aeckstein\n'
+                '3.4.4 - rules for fans and ports, removed references to '
+                'non-existent rules, fixed fan speed output\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'cmk_addons_plugins': ['dell_powervault_me4/agent_based/dell_powervault_me4_controller_statistics.py',
                                   'dell_powervault_me4/agent_based/dell_powervault_me4_controllers.py',
                                   'dell_powervault_me4/agent_based/dell_powervault_me4_disks.py',
@@ -32,11 +34,12 @@
                                   'dell_powervault_me4/lib.py',
                                   'dell_powervault_me4/libexec/agent_dellpowervault',
                                   'dell_powervault_me4/rulesets/dell_powervault_datasource_programs.py',
+                                  'dell_powervault_me4/rulesets/dell_powervault_me4_parameters.py',
                                   'dell_powervault_me4/server_side_calls/agent_dellpowervault.py',
                                   'dell_powervault_me4/special_agents/agent_dellpowervault.py']},
  'name': 'dell_powervault_me4',
  'title': 'Dell/EMC Powervault ME4 Storage Checks',
- 'version': '3.4.3',
+ 'version': '3.4.4',
  'version.min_required': '2.3.0b1',
- 'version.packaged': '2.4.0b5',
- 'version.usable_until': None}
+ 'version.packaged': 'cmk-mkp-tool 3.0.0',
+ 'version.usable_until': '3.1.0b1'}

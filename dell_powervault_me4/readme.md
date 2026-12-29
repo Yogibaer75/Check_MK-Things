@@ -13,3 +13,4 @@ Changelog:
 - 3.3.2 - added option for certificate verification
 - 3.4.0 - ported to CMK 2.3 API
 - 3.4.3 - bug fix for passwords from password store - thx aeckstein
+- 3.4.4 - rules for fans and ports, removed references to non-existent rules, fixed fan speed output

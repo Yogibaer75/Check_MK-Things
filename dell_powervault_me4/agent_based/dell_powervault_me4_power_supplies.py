@@ -28,9 +28,7 @@ def discovery_dell_powervault_me4_power_supplies(section) -> DiscoveryResult:
         yield Service(item=item)
 
 
-def check_dell_powervault_me4_power_supplies(
-    item: str, params, section
-) -> CheckResult:
+def check_dell_powervault_me4_power_supplies(item: str, section) -> CheckResult:
     """check the state of the PSU"""
     data = section.get(item, {})
     if not data:
@@ -54,10 +52,6 @@ check_plugin_dell_powervault_me4_power_supplies = CheckPlugin(
     name="dell_powervault_me4_power_supplies",
     service_name="PSU %s",
     sections=["dell_powervault_me4_power_supplies"],
-    check_default_parameters={
-        "psu_state": 0,
-    },
     discovery_function=discovery_dell_powervault_me4_power_supplies,
     check_function=check_dell_powervault_me4_power_supplies,
-    check_ruleset_name="dell_powervault_me4_power_supplies",
 )

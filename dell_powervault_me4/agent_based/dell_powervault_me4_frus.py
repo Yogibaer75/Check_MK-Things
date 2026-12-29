@@ -28,7 +28,7 @@ def discovery_dell_powervault_me4_frus(section) -> DiscoveryResult:
         yield Service(item=item)
 
 
-def check_dell_powervault_me4_frus(item: str, params, section) -> CheckResult:
+def check_dell_powervault_me4_frus(item: str, section) -> CheckResult:
     """check the state of the FRU"""
     data = section.get(item, {})
     if not data:
@@ -52,10 +52,6 @@ check_plugin_dell_powervault_me4_frus = CheckPlugin(
     name="dell_powervault_me4_frus",
     service_name="Fru %s",
     sections=["dell_powervault_me4_frus"],
-    check_default_parameters={
-        "fru_state": 0,
-    },
     discovery_function=discovery_dell_powervault_me4_frus,
     check_function=check_dell_powervault_me4_frus,
-    check_ruleset_name="dell_powervault_me4_frus",
 )

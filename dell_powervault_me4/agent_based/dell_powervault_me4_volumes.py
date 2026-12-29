@@ -29,7 +29,7 @@ def discovery_dell_powervault_me4_volumes(section) -> DiscoveryResult:
         yield Service(item=item)
 
 
-def check_dell_powervault_me4_volumes(item: str, params, section) -> CheckResult:
+def check_dell_powervault_me4_volumes(item: str, section) -> CheckResult:
     """check the state of the volume"""
     data = section.get(item, {})
     if not data:
@@ -52,10 +52,6 @@ check_plugin_dell_powervault_me4_volumes = CheckPlugin(
     name="dell_powervault_me4_volumes",
     service_name="Volume %s",
     sections=["dell_powervault_me4_volumes"],
-    check_default_parameters={
-        "vol_state": 0,
-    },
     discovery_function=discovery_dell_powervault_me4_volumes,
     check_function=check_dell_powervault_me4_volumes,
-    check_ruleset_name="dell_powervault_me4_volumes",
 )

@@ -30,9 +30,7 @@ def discovery_dell_powervault_me4_volume_statistics(section) -> DiscoveryResult:
         yield Service(item=item)
 
 
-def check_dell_powervault_me4_volume_statistics(
-    item: str, params, section
-) -> CheckResult:
+def check_dell_powervault_me4_volume_statistics(item: str, section) -> CheckResult:
     """generate volume statistics counters"""
     data = section.get(item, {})
     if not data:
@@ -57,10 +55,6 @@ check_plugin_dell_powervault_me4_volume_statistics = CheckPlugin(
     name="dell_powervault_me4_volume_statistics",
     service_name="Volume Stats %s",
     sections=["dell_powervault_me4_volume_statistics"],
-    check_default_parameters={
-        "vol_state": 0,
-    },
     discovery_function=discovery_dell_powervault_me4_volume_statistics,
     check_function=check_dell_powervault_me4_volume_statistics,
-    check_ruleset_name="dell_powervault_me4_volume_statistics",
 )

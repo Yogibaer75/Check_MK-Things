@@ -29,7 +29,7 @@ def discovery_dell_powervault_me4_system(section) -> DiscoveryResult:
         yield Service(item=item)
 
 
-def check_dell_powervault_me4_system(item: str, params, section) -> CheckResult:
+def check_dell_powervault_me4_system(item: str, section) -> CheckResult:
     """check the state of the system"""
     data = section.get(item, {})
     if not data:
@@ -53,10 +53,6 @@ check_plugin_dell_powervault_me4_system = CheckPlugin(
     name="dell_powervault_me4_system",
     service_name="System %s",
     sections=["dell_powervault_me4_system"],
-    check_default_parameters={
-        "system_state": 0,
-    },
     discovery_function=discovery_dell_powervault_me4_system,
     check_function=check_dell_powervault_me4_system,
-    check_ruleset_name="dell_powervault_me4_system",
 )

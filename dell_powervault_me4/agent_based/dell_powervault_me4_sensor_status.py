@@ -29,7 +29,7 @@ def discovery_dell_powervault_me4_sensor_status(section) -> DiscoveryResult:
         yield Service(item=item)
 
 
-def check_dell_powervault_me4_sensor_status(item: str, params, section) -> CheckResult:
+def check_dell_powervault_me4_sensor_status(item: str, section) -> CheckResult:
     """check the state of the sensor"""
     data = section.get(item, {})
     if not data:
@@ -73,10 +73,6 @@ check_plugin_dell_powervault_me4_sensor_status = CheckPlugin(
     name="dell_powervault_me4_sensor_status",
     service_name="Sensor %s",
     sections=["dell_powervault_me4_sensor_status"],
-    check_default_parameters={
-        "sensor_state": 0,
-    },
     discovery_function=discovery_dell_powervault_me4_sensor_status,
     check_function=check_dell_powervault_me4_sensor_status,
-    check_ruleset_name="dell_powervault_me4_sensor_status",
 )

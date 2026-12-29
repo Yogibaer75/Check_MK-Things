@@ -55,7 +55,7 @@ def check_dell_powervault_me4_fans(item: str, params, section) -> CheckResult:
         metric_name="fan",
         levels_upper=params["levels"],
         levels_lower=params["levels_lower"],
-        render_func=lambda retval: f"{retval}:.2f rpm",
+        render_func=lambda retval: f"{retval:.0f} rpm",
         boundaries=(0, None),
     )
 
@@ -65,7 +65,6 @@ check_plugin_dell_powervault_me4_fans = CheckPlugin(
     service_name="Fan %s",
     sections=["dell_powervault_me4_fans"],
     check_default_parameters={
-        "fan_state": 0,
         "levels": ("fixed", (8000, 9000)),
         "levels_lower": ("fixed", (1500, 1000)),
     },

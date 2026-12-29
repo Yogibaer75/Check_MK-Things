@@ -4,8 +4,6 @@
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from typing import Any, Mapping
-
 from cmk.agent_based.v2 import (
     AgentSection,
     CheckPlugin,
@@ -31,9 +29,7 @@ def discovery_dell_powervault_me4_controller_statistics(section) -> DiscoveryRes
         yield Service(item=item)
 
 
-def check_dell_powervault_me4_controller_statistics(
-    item: str, params: Mapping[str, Any], section
-) -> CheckResult:
+def check_dell_powervault_me4_controller_statistics(item: str, section) -> CheckResult:
     """check the state of the controller"""
     data = section.get(item, {})
     if not data:
@@ -53,8 +49,6 @@ check_plugin_dell_powervault_me4_controller_statistics = CheckPlugin(
     name="dell_powervault_me4_controller_statistics",
     service_name="Controller Stats %s",
     sections=["dell_powervault_me4_controller_statistics"],
-    check_default_parameters={},
     discovery_function=discovery_dell_powervault_me4_controller_statistics,
     check_function=check_dell_powervault_me4_controller_statistics,
-    check_ruleset_name="dell_powervault_me4_controller_statistics",
 )

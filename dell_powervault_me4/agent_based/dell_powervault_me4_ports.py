@@ -41,8 +41,14 @@ def check_dell_powervault_me4_ports(item: str, params, section) -> CheckResult:
         4: ("Disconnected", 0),
     }
 
-    if params:
-        inv_state_text, inv_state_num = port_states.get(params["state"], ("Unknown", 3))
+    # the discovery stores the number of the state, the rule its name
+    state_names = {"ok": 0, "degraded": 1, "fault": 2, "unknown": 3, "disconnected": 4}
+    expected = params.get("state")
+
+    if expected is not None:
+        inv_state_text, inv_state_num = port_states.get(
+            state_names.get(expected, expected), ("Unknown", 3)
+        )
     else:
         inv_state_num = False
         inv_state_text = ""
@@ -57,9 +63,9 @@ def check_dell_powervault_me4_ports(item: str, params, section) -> CheckResult:
         message = f"with {data.get('actual-speed')} has state {data.get('status')} \
                    - health state is {state_text}"
 
-    if (int(status_num) != int(inv_state_num)) and params:
+    if (int(status_num) != int(inv_state_num)) and expected is not None:
         message += (
-            f" - state changed since inventory from {inv_state_text} to {state_text}(!)"
+            f" - expected state is {inv_state_text}, found {state_text}(!)"
         )
         status_num = max(status_num, 1)
 
@@ -70,9 +76,7 @@ check_plugin_dell_powervault_me4_ports = CheckPlugin(
     name="dell_powervault_me4_ports",
     service_name="Port %s",
     sections=["dell_powervault_me4_ports"],
-    check_default_parameters={
-        "port_state": 0,
-    },
+    check_default_parameters={},
     discovery_function=discovery_dell_powervault_me4_ports,
     check_function=check_dell_powervault_me4_ports,
     check_ruleset_name="dell_powervault_me4_ports",
