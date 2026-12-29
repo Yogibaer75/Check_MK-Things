@@ -12,7 +12,8 @@ from cmk.base.plugins.bakery.bakery_api.v1 import FileGenerator, OS, Plugin, Plu
 def get_windows_patch_day_files(conf: Dict[str, Any]) -> FileGenerator:
     """generate cfg and insert ps1 script into agent"""
 
-    if not conf.get("deploy"):
+    # rules created before version 2.3.0 have no "deploy" switch, None means disabled
+    if not conf or not conf.get("deploy", True):
         return
 
     yield Plugin(base_os=OS.WINDOWS, source=Path("windows_patch_day.ps1"))

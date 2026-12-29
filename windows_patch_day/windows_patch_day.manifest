@@ -30,7 +30,8 @@
                 '2.3.6 - small fix for empty history count\n'
                 '2.3.7 - another small parsing problem with empty lines\n'
                 '2.3.8 - small agent plugin fix for no updates existing in '
-                'history\n',
+                'history\n'
+                '2.3.9 - agent rules from older versions are migrated\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'agents': ['windows/cfg_examples/windows_patch_day.cfg',
                       'windows/plugins/windows_patch_day.ps1'],
@@ -40,7 +41,7 @@
            'lib': ['check_mk/base/cee/plugins/bakery/windows_patch_day.py']},
  'name': 'windows_patch_day',
  'title': 'Windows Patch Day',
- 'version': '2.3.8',
+ 'version': '2.3.9',
  'version.min_required': '2.3.0b1',
  'version.packaged': '2.4.0p18',
  'version.usable_until': None}
