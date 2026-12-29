@@ -27,7 +27,7 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [nutanix](nutanix/) | Fix for Prism special agent | 1.0.1 | 2.3.0p5 | 2.3.0p99 |
 | [oracle_ilom](oracle_ilom/) | Oracle ILOM Checks | 2.4.0 | 2.3.0b1 | - |
 | [redfish](redfish/) | Redfish Restful API Checks | 2.3.79 | 2.3.0b6 | 2.4.0b1 |
-| [redfish_extensions](redfish_extensions/) | Redfish Extensions | 1.3.9 | 2.4.0b1 | - |
+| [redfish_extensions](redfish_extensions/) | Redfish Extensions | 1.3.10 | 2.4.0b1 | 2.5.0b1 |
 | [sophosxg](sophosxg/) | SophosXG | 2.4.2 | 2.3.0b1 | - |
 | [threepar_ssh](threepar_ssh/) | HPE 3par SSH special agent | 2.3.3 | 2.3.0p1 | 2.4.0b1 |
 | [win_firewall_status](win_firewall_status/) | Windows Firewall Status | 2.4.5 | 2.3.0b1 | - |
