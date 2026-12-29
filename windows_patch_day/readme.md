@@ -22,3 +22,4 @@ This plugin will read the patch history and shows installed patches for a given 
 - 2.3.7 - another small parsing problem with empty lines
 - 2.3.8 - small agent plugin fix for no updates existing in history
 - 2.4.0 - agent plugin and bakery moved to the CMK 2.5 layout
+- 2.4.1 - agent rules from older versions are migrated
