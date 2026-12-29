@@ -33,7 +33,7 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | nutanix | Fix for Prism special agent | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/nutanix) | - |
 | oracle_ilom | Oracle ILOM Checks | [2.4.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/oracle_ilom) | [2.4.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/oracle_ilom) |
 | prism_v4 | Nutanix Prism v4 API Checks | - | [1.1.17](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/prism_v4) |
-| redfish | Redfish Restful API Checks | [2.3.79](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/redfish) | - |
+| redfish | Redfish Restful API Checks | [2.3.79](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/redfish) | included in Checkmk |
 | redfish_extensions | Redfish Extensions | [1.3.10](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/redfish_extensions) | included in Checkmk |
 | sophosxg | SophosXG | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/sophosxg) | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/sophosxg) |
 | threepar_ssh | HPE 3par SSH special agent | [2.3.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/threepar_ssh) | [2.3.4](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/threepar_ssh) |
