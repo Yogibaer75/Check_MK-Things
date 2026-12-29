@@ -13,16 +13,18 @@
                 '2.4.1 - small formatting issues\n'
                 '2.4.2 - added rule migration\n'
                 '2.4.4 - status correctly interpreted\n'
-                '2.4.5 - imports updated\n',
+                '2.4.5 - imports updated\n'
+                '2.5.0 - agent plugin and bakery moved to the CMK 2.5 layout, '
+                'not deployed anymore if deployment is disabled in the rule\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
- 'files': {'agents': ['windows/plugins/win_firewall_status.ps1'],
-           'cmk_addons_plugins': ['win_firewall_status/agent_based/win_firewall_status.py',
+ 'files': {'cmk_addons_plugins': ['win_firewall_status/agent_based/win_firewall_status.py',
+                                  'win_firewall_status/agents/win_firewall_status.ps1',
+                                  'win_firewall_status/bakery/win_firewall_status.py',
                                   'win_firewall_status/rulesets/win_firewall_status.py',
-                                  'win_firewall_status/rulesets/win_firewall_status_cee.py'],
-           'lib': ['check_mk/base/cee/plugins/bakery/win_firewall_status.py']},
+                                  'win_firewall_status/rulesets/win_firewall_status_cee.py']},
  'name': 'win_firewall_status',
  'title': 'Windows Firewall Status',
- 'version': '2.4.5',
- 'version.min_required': '2.3.0b1',
- 'version.packaged': '2.4.0p18',
- 'version.usable_until': None}
+ 'version': '2.5.0',
+ 'version.min_required': '2.5.0b1',
+ 'version.packaged': 'cmk-mkp-tool 3.0.0',
+ 'version.usable_until': '3.1.0b1'}
