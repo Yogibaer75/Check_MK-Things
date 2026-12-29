@@ -1,0 +1,22 @@
+{'author': 'bechtle',
+ 'description': '1.8.1 - removed old perfometer definition\n'
+                '1.8.2 - agent creation migrated to CMK 2.2\n'
+                '1.8.3 - typo\n'
+                '1.8.4 - fixed interface definition in check\n'
+                '1.9.0 - CMK 2.3 migration\n'
+                '1.9.1 - Regelname angepasst\n'
+                '2.0.0 - start CMK 2.3 API migration\n'
+                '2.1.0 - pysnmp migration 6.2\n'
+                '2.1.3 - formatting & removed obsolete files\n',
+ 'download_url': '',
+ 'files': {'cmk_addons_plugins': ['npt/agent_based/npt_special.py',
+                                  'npt/graphing/npt_special.py',
+                                  'npt/libexec/agent_npt_special',
+                                  'npt/rulesets/npt_special_agent.py',
+                                  'npt/server_side_calls/agent_npt_special.py']},
+ 'name': 'npt',
+ 'title': 'NPT Special Agent und Checks',
+ 'version': '2.1.3',
+ 'version.min_required': '2.4.0p19',
+ 'version.packaged': '2.4.0p19',
+ 'version.usable_until': None}
