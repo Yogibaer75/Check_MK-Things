@@ -27,7 +27,7 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | huawei_dorado | Huawei Dorado Storage Checks | [1.1.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/huawei_dorado) | [1.1.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/huawei_dorado) |
 | huawei_wlc | Huawei WLC Check | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/huawei_wlc) | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/huawei_wlc) |
 | hyperv_cluster | Hyper-V Cluster Checks | [3.3.19](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/hyperv) | [3.4.14](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/hyperv_cluster) |
-| macmon | MacMon Checks | [2.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/macmon) | - |
+| macmon | MacMon Checks | [2.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/macmon) | [2.2.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/macmon) |
 | netbackup_jobs | Netbackup Jobs | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/netbackup_jobs) | [1.0.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/netbackup_jobs) |
 | npt | NPT Special Agent und Checks | [2.1.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/npt) | [2.3.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/npt) |
 | nutanix | Fix for Prism special agent | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/nutanix) | - |
