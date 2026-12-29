@@ -29,11 +29,11 @@ def _agent_macmon_arguments(
     params: Params, host_config: HostConfig
 ) -> Iterator[SpecialAgentCommand]:
     """build special agent command line"""
-    command_arguments = []
+    command_arguments: list[str | Secret] = []
     if params.username is not None:
         command_arguments += ["--username", params.username]
     if params.password is not None:
-        command_arguments += ["--password", params.password]
+        command_arguments += ["--password-id", params.password]
     if params.port is not None:
         command_arguments += ["--port", str(params.port)]
     command_arguments += ["--server", host_config.primary_ip_config.address]

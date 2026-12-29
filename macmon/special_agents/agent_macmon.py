@@ -6,61 +6,34 @@
 
 # License: GNU General Public License v2
 
-import base64
+import argparse
 import csv
-from pathlib import Path
-from typing import Any, Dict, Optional, Sequence
-from urllib.request import Request, build_opener
+import sys
+from collections.abc import Sequence
 
-from cmk.special_agents.v0_unstable.agent_common import special_agent_main
-from cmk.special_agents.v0_unstable.argument_parsing import (
-    Args,
-    create_default_argument_parser,
+import requests
+import urllib3
+
+from cmk.password_store.v1_unstable import (
+    PasswordStoreError,
+    parser_add_secret_option,
+    resolve_secret_option,
 )
-from cmk.special_agents.v0_unstable.request_helper import (
-    HTTPSAuthHandler,
-    HTTPSConfigurableConnection,
-    Requester,
-)
-from cmk.utils import password_store
 
-StringMap = Dict[str, str]  # should be Mapping[] but we're not ready yet..
+PASSWORD_OPTION = "password"
+COLUMNS = ("MAC", "Last seen (IF)", "Network device", "IfIndex")
 
 
-class HTTPSAuthRequester(Requester):
-    """http requester"""
-
-    def __init__(
-        self,
-        server: str,
-        port: int,
-        base_url: str,
-        username: str,
-        password: str,
-    ) -> None:
-        self._req_headers = {
-            "Authorization":
-            f'Basic {base64.encodebytes(f"{username}:{password}".encode()).strip().decode()}'
-        }
-        self._base_url = f"https://{server}:{port}/{base_url}"
-        self._opener = build_opener(
-            HTTPSAuthHandler(HTTPSConfigurableConnection.IGNORE)
-        )
-
-    def get(self, path: str, parameters: Optional[StringMap] = None) -> Any:
-        """get date from url"""
-        url = f"{self._base_url}/{path}/"
-        if parameters is not None:
-            url = f"{url}?{'&'.join([f'{par[0]}={par[1]}' for par in parameters.items()])}"
-
-        request = Request(url, headers=self._req_headers)
-        response = self._opener.open(request)
-        return response.read()
+class MacmonError(Exception):
+    """macmon did not deliver the expected data"""
 
 
-def parse_arguments(argv: Optional[Sequence[str]]) -> Args:
+def parse_arguments(argv: Sequence[str] | None) -> argparse.Namespace:
     """argument parser"""
-    parser = create_default_argument_parser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="agent_macmon", description=__doc__)
+    parser.add_argument(
+        "--debug", action="store_true", help="Let Python exceptions come through"
+    )
     parser.add_argument(
         "--timeout",
         type=int,
@@ -78,57 +51,60 @@ def parse_arguments(argv: Optional[Sequence[str]]) -> Args:
     parser.add_argument(
         "--username", type=str, required=True, metavar="USER", help="user account"
     )
-    parser.add_argument(
-        "--password",
-        type=str,
-        required=True,
-        metavar="PASSWORD",
+    parser_add_secret_option(
+        parser,
+        long=f"--{PASSWORD_OPTION}",
         help="password for that account",
+        required=True,
     )
-
     return parser.parse_args(argv)
 
 
-def agent_macmon_main(args: Args) -> None:
-    """agent function"""
-    pw_id, pw_path = args.password.split(":")
-    password = password_store.lookup(Path(pw_path), pw_id)
-    requester = HTTPSAuthRequester(
-        args.server,
-        args.port,
-        "api/v1.1/reports",
-        args.username,
-        password,
+def fetch_report(args: argparse.Namespace, report: str) -> str:
+    """get one report as csv"""
+    # The certificate is not verified, same as in the older versions
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+    response = requests.get(
+        f"https://{args.server}:{args.port}/api/v1.1/reports/{report}/",
+        params={"format": "csv"},
+        auth=(
+            args.username.encode("utf-8"),
+            resolve_secret_option(args, PASSWORD_OPTION).reveal().encode("utf-8"),
+        ),
+        timeout=args.timeout,
+        verify=False,
     )
+    response.raise_for_status()
+    return response.content.decode("utf-8")
 
-    result = requester.get(
-        "unauthorisedMacs",
-        parameters={"format": "csv"},
-    )
 
-    result = result.decode("utf-8")
-    string_list = []
-    for line in result:
-        string_list.append(line)
+def parse_devices(csvdata: str) -> list[dict[str, str]]:
+    """one entry per MAC, the first one wins"""
+    reader = csv.DictReader(csvdata.splitlines(), delimiter=";")
+    if reader.fieldnames and "MAC" not in reader.fieldnames:
+        raise MacmonError("unexpected answer, the report has no column 'MAC'")
+    devices: dict[str, dict[str, str]] = {}
+    for row in reader:
+        devices.setdefault(row["MAC"], row)
+    return list(devices.values())
 
-    csvdata = "".join(string_list)
 
-    cr = csv.DictReader(csvdata.splitlines(), delimiter=";")
-
-    final_data = {}
-    for row in cr:
-        final_data.setdefault(row["MAC"], row)
+def main() -> int:
+    """special agent main"""
+    args = parse_arguments(None)
+    try:
+        devices = parse_devices(fetch_report(args, "unauthorisedMacs"))
+    except (requests.RequestException, PasswordStoreError, MacmonError, ValueError) as exc:
+        if args.debug:
+            raise
+        sys.stderr.write(f"ERROR: {exc}\n")
+        return 1
 
     print("<<<macmon_unauth:sep(124)>>>")
-    for line in final_data.items():
-        print(f"{final_data[line].get("MAC")}|{final_data[line].get("Last seen (IF)")}"
-              f"|{final_data[line].get("Network device")}|{final_data[line].get("IfIndex")}")
-
-
-def main() -> None:
-    """special agent main"""
-    special_agent_main(parse_arguments, agent_macmon_main)
+    for device in devices:
+        print("|".join(str(device.get(column)) for column in COLUMNS))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
