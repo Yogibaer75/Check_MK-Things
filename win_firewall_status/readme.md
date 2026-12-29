@@ -14,3 +14,4 @@ Changelog:
 - 2.4.4 - status correctly interpreted
 - 2.4.5 - imports updated
 - 2.5.0 - agent plugin and bakery moved to the CMK 2.5 layout, not deployed anymore if deployment is disabled in the rule
+- 2.5.1 - agent rules from older versions are migrated
