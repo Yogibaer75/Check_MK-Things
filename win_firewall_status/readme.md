@@ -13,3 +13,4 @@ Changelog:
 - 2.4.2 - migrate function for old rules
 - 2.4.4 - status correctly interpreted
 - 2.4.5 - imports updated
+- 2.4.6 - plugin is not deployed anymore if deployment is disabled in the rule

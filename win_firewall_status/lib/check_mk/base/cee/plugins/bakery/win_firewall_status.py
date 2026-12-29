@@ -17,7 +17,9 @@ from cmk.base.plugins.bakery.bakery_api.v1 import (
 
 def get_win_firewall_status_files(conf: Dict[str, Any]) -> FileGenerator:
     """select and integrate plugin into agent"""
-    if not conf:
+    # rules created before version 2.4.0 contain only True or None
+    deploy = conf.get("deploy") if isinstance(conf, dict) else conf
+    if not deploy:
         return
     yield Plugin(base_os=OS.WINDOWS, source=Path("win_firewall_status.ps1"))
 

@@ -13,7 +13,9 @@
                 '2.4.1 - small formatting issues\n'
                 '2.4.2 - added rule migration\n'
                 '2.4.4 - status correctly interpreted\n'
-                '2.4.5 - imports updated\n',
+                '2.4.5 - imports updated\n'
+                '2.4.6 - plugin is not deployed anymore if deployment is '
+                'disabled in the rule\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'agents': ['windows/plugins/win_firewall_status.ps1'],
            'cmk_addons_plugins': ['win_firewall_status/agent_based/win_firewall_status.py',
@@ -22,7 +24,7 @@
            'lib': ['check_mk/base/cee/plugins/bakery/win_firewall_status.py']},
  'name': 'win_firewall_status',
  'title': 'Windows Firewall Status',
- 'version': '2.4.5',
+ 'version': '2.4.6',
  'version.min_required': '2.3.0b1',
  'version.packaged': '2.4.0p18',
  'version.usable_until': None}
