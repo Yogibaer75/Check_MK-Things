@@ -6,6 +6,7 @@
 
 # License: GNU General Public License v2
 
+from collections.abc import Callable
 from typing import Dict, List, NamedTuple
 
 from cmk.agent_based.v2 import (
@@ -219,11 +220,16 @@ def _parse_levels(
     return warn, crit
 
 
-def discover_oracle_ilom(params, section: Dict[str, ILOMSens]) -> DiscoveryResult:
-    """for every sensor one service is discovered"""
-    for key, values in section.items():
-        if values.availability == "2" and values.sensor_type == params.get("value"):
-            yield Service(item=key, parameters={})
+def _discover_sensor_type(sensor_type: str) -> Callable[[Section], DiscoveryResult]:
+    """create the discovery function for one type of sensors"""
+
+    def discover_oracle_ilom(section: Section) -> DiscoveryResult:
+        """for every sensor one service is discovered"""
+        for key, values in section.items():
+            if values.availability == "2" and values.sensor_type == sensor_type:
+                yield Service(item=key)
+
+    return discover_oracle_ilom
 
 
 def check_oracle_ilom(
@@ -339,9 +345,7 @@ check_plugin_oracle_ilom_temp = CheckPlugin(
     name="oracle_ilom_temp",
     sections=["oracle_ilom"],
     service_name="Temperature %s",
-    discovery_function=discover_oracle_ilom,
-    discovery_default_parameters={"value": "temperature"},
-    discovery_ruleset_name="inventory_oracle_ilom",
+    discovery_function=_discover_sensor_type("temperature"),
     check_function=check_oracle_ilom_temp,
     check_default_parameters={},
     check_ruleset_name="temperature",
@@ -351,9 +355,7 @@ check_plugin_oracle_ilom_fan = CheckPlugin(
     name="oracle_ilom_fan",
     sections=["oracle_ilom"],
     service_name="Fan %s",
-    discovery_function=discover_oracle_ilom,
-    discovery_default_parameters={"value": "tachometer"},
-    discovery_ruleset_name="inventory_oracle_ilom",
+    discovery_function=_discover_sensor_type("tachometer"),
     check_function=check_oracle_ilom,
     check_default_parameters={},
     check_ruleset_name="ilom_sensor",
@@ -363,9 +365,7 @@ check_plugin_oracle_ilom_voltage = CheckPlugin(
     name="oracle_ilom_voltage",
     sections=["oracle_ilom"],
     service_name="Voltage %s",
-    discovery_function=discover_oracle_ilom,
-    discovery_default_parameters={"value": "voltage"},
-    discovery_ruleset_name="inventory_oracle_ilom",
+    discovery_function=_discover_sensor_type("voltage"),
     check_function=check_oracle_ilom,
     check_default_parameters={},
     check_ruleset_name="ilom_sensor",
@@ -375,9 +375,7 @@ check_plugin_oracle_ilom_other = CheckPlugin(
     name="oracle_ilom_other",
     sections=["oracle_ilom"],
     service_name="Other %s",
-    discovery_function=discover_oracle_ilom,
-    discovery_default_parameters={"value": "other"},
-    discovery_ruleset_name="inventory_oracle_ilom",
+    discovery_function=_discover_sensor_type("other"),
     check_function=check_oracle_ilom,
     check_default_parameters={},
     check_ruleset_name="ilom_sensor",

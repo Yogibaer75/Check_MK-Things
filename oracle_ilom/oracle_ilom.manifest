@@ -21,15 +21,16 @@
                 '2.3.0 - rework level handling\n'
                 '2.3.1 - typo\n'
                 '2.4.0 - add problems per subsystem by '
-                'https://github.com/meni2029\n',
+                'https://github.com/meni2029\n'
+                '2.4.1 - removed reference to non-existent discovery rule\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'cmk_addons_plugins': ['oracle_ilom/agent_based/oracle_ilom.py',
+                                  'oracle_ilom/agent_based/oracle_ilom_problems.py',
                                   'oracle_ilom/lib.py',
-                                  'oracle_ilom/rulesets/oracle_ilom_parameters.py',
-                                  'oracle_ilom/agent_based/oracle_ilom_problems.py']},
+                                  'oracle_ilom/rulesets/oracle_ilom_parameters.py']},
  'name': 'oracle_ilom',
  'title': 'Oracle ILOM Checks',
- 'version': '2.4.0',
+ 'version': '2.4.1',
  'version.min_required': '2.3.0b1',
- 'version.packaged': '2.4.0p19',
- 'version.usable_until': None}
+ 'version.packaged': 'cmk-mkp-tool 3.0.0',
+ 'version.usable_until': '3.1.0b1'}

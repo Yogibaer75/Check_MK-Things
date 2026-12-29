@@ -21,3 +21,4 @@ Changelog:
 - 2.2.1 - fixed levels parameter bug
 - 2.3.0 - rework level handling
 - 2.4.0 - add problems per subsystem
+- 2.4.1 - removed reference to non-existent discovery rule
