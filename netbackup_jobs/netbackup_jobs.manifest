@@ -1,0 +1,15 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': '1.0.0 - Netbackup Jobs Status for Windows\n'
+                '1.0.1 - double escape path inside config file and ruleset\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
+ 'files': {'agents': ['windows/plugins/netbackup_jobs.ps1'],
+           'cmk_addons_plugins': ['netbackup/agent_based/netbackup_jobs.py',
+                                  'netbackup/rulesets/netbackup_cee.py'],
+           'lib': ['check_mk/base/cee/plugins/bakery/netbackup.py']},
+ 'name': 'netbackup_jobs',
+ 'title': 'Netbackup Jobs',
+ 'version': '1.0.1',
+ 'version.min_required': '2.4.0b1',
+ 'version.packaged': '2.4.0p19',
+ 'version.usable_until': None}
