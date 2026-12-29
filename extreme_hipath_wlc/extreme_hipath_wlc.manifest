@@ -1,0 +1,23 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'First version of Extreme Network WLC Checks\n'
+                '\n'
+                '1.1 - added client number for every AP\n'
+                '1.2 - CMK 2.1 adjustments\n'
+                '1.2.1 - minor formating adjustments\n'
+                '2.3.0 - CMK 2.3 ready - new name for specific Extreme HiPath '
+                'WLC\n'
+                '2.3.1 - parameter for up/down and location added\n'
+                '2.4.0 - migrated to CMK 2.3 API\n'
+                '2.4.4 - ruleset migration problems\n'
+                '2.4.5 - ignore state bug fixed\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master/check%20plugins%202.3/extreme_hipath_wlc',
+ 'files': {'cmk_addons_plugins': ['extreme_hipath_wlc/agent_based/extreme_wlc_aps.py',
+                                  'extreme_hipath_wlc/agent_based/extreme_wlc_clients.py',
+                                  'extreme_hipath_wlc/rulesets/extreme_wlc_aps.py']},
+ 'name': 'extreme_wlc',
+ 'title': 'Extreme HiPath WLC APs and Clients',
+ 'version': '2.4.5',
+ 'version.min_required': '2.3.0b1',
+ 'version.packaged': '2.3.0p29',
+ 'version.usable_until': None}

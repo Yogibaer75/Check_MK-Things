@@ -1,0 +1,19 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'Huawei WLC Check like the same for Cisco WLC\n'
+                '\n'
+                '1.0 - first version\n'
+                '1.0.1 - wlc_clients portiert nach new API\n'
+                '1.0.2 - modified scan function for huawei_wlc\n'
+                '1.0.3 - SSIDs with 0 clients are found and also monitored\n'
+                '1.0.4 - removed the ap plugin\n'
+                '1.0.5 - CMK 2.3 upgrade\n'
+                '1.1.0 - migrated to CMK 2.3 API\n',
+ 'download_url': '',
+ 'files': {'cmk_addons_plugins': ['collection/agent_based/huawei_wlc_clients.py']},
+ 'name': 'huawei_wlc',
+ 'title': 'Huawei WLC Check',
+ 'version': '1.1.0',
+ 'version.min_required': '2.3.0b1',
+ 'version.packaged': '2.3.0p31',
+ 'version.usable_until': None}
