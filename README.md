@@ -21,6 +21,7 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [huawei_dorado](huawei_dorado/) | Huawei Dorado Storage Checks | `cmk_addons/plugins` |
 | [huawei_wlc](huawei_wlc/) | Huawei WLC Check | `cmk_addons/plugins` |
 | [hyperv_cluster](hyperv_cluster/) | Hyper-V cluster and VM checks | `cmk/plugins` |
+| [macmon](macmon/) | MacMon Checks | `cmk_addons/plugins` |
 | [netbackup_jobs](netbackup_jobs/) | Netbackup Jobs | `cmk_addons/plugins` |
 | [npt](npt/) | NPT Special Agent und Checks | `cmk_addons/plugins` |
 | [oracle_ilom](oracle_ilom/) | Oracle ILOM Checks | `cmk_addons/plugins` |
