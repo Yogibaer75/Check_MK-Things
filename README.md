@@ -30,7 +30,7 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [redfish_extensions](redfish_extensions/) | Redfish Extensions | 1.3.10 | 2.4.0b1 | 2.5.0b1 |
 | [sophosxg](sophosxg/) | SophosXG | 2.4.2 | 2.3.0b1 | - |
 | [threepar_ssh](threepar_ssh/) | HPE 3par SSH special agent | 2.3.3 | 2.3.0p1 | 2.4.0b1 |
-| [win_firewall_status](win_firewall_status/) | Windows Firewall Status | 2.4.6 | 2.3.0b1 | - |
+| [win_firewall_status](win_firewall_status/) | Windows Firewall Status | 2.4.7 | 2.3.0b1 | - |
 | [windows_dedup](windows_dedup/) | Windows Volume Deduplication Status | 1.3.2 | 2.3.0b1 | - |
 | [windows_patch_day](windows_patch_day/) | Windows Patch Day | 2.3.9 | 2.3.0b1 | - |
 

@@ -14,3 +14,4 @@ Changelog:
 - 2.4.4 - status correctly interpreted
 - 2.4.5 - imports updated
 - 2.4.6 - plugin is not deployed anymore if deployment is disabled in the rule
+- 2.4.7 - agent rules from older versions are migrated
