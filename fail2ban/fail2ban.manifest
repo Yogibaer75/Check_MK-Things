@@ -2,12 +2,15 @@
            'andreas.doehler@gmail.com)',
  'description': '2.3.0 - migrated to CMK 2.3 API\n'
                 '2.3.1 - fixed import error\n'
-                '2.4.0 - agent plugin moved to the CMK 2.5 layout\n',
+                '2.4.0 - agent plugin moved to the CMK 2.5 layout, agent rule '
+                'and bakery plugin added\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'cmk_addons_plugins': ['fail2ban/agent_based/fail2ban.py',
                                   'fail2ban/agents/fail2ban',
+                                  'fail2ban/bakery/fail2ban.py',
                                   'fail2ban/graphing/fail2ban.py',
-                                  'fail2ban/rulesets/fail2ban.py']},
+                                  'fail2ban/rulesets/fail2ban.py',
+                                  'fail2ban/rulesets/fail2ban_cee.py']},
  'name': 'fail2ban',
  'title': 'Fail2Ban Plugin',
  'version': '2.4.0',
