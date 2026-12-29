@@ -11,7 +11,7 @@ from pysnmp.hlapi.asyncio import (
     usmAesCfb128Protocol,
 )
 from pysnmp.hlapi.asyncio import ObjectType, ObjectIdentity
-from pysnmp.hlapi.asyncio import getCmd, walkCmd
+from pysnmp.hlapi.asyncio import get_cmd, walk_cmd
 
 slot_map = {
     "6": "M01",
@@ -49,7 +49,7 @@ OPTIONS:
 
 
 async def main():
-    short_options = "h:t:d"
+    short_options = "ht:"
     long_options = ["help", "timeout=", "debug"]
 
     host_address = None
@@ -98,28 +98,28 @@ async def main():
         privProtocol=usmAesCfb128Protocol,
     )
 
-    transportTarget = UdpTransportTarget(
+    transportTarget = await UdpTransportTarget.create(
         (host_address, 161), timeout=opt_timeout, retries=3
     )
 
-    # Initial walkCmd calls (seem to be used for discovery/caching in original script?)
-    # Lines 82-95
-    iterator = walkCmd(
-        snmpEngine,
-        authData,
-        transportTarget,
-        ContextData(),
-        ObjectType(ObjectIdentity("1.3.6.1.2.1.31")),
-        ObjectType(ObjectIdentity("1.3.6.1.2.1.2.2.1.2")),
-        lexicographicMode=False,
-        maxCalls=100,  # Safety limit
-    )
-    async for errorIndication, errorStatus, errorIndex, varBinds in iterator:
-        if errorIndication or errorStatus:
-            break
+    # Initial walks (seem to be used for discovery/caching in original script?)
+    # walk_cmd accepts only one OID per call
+    for start_oid in ("1.3.6.1.2.1.31", "1.3.6.1.2.1.2.2.1.2"):
+        iterator = walk_cmd(
+            snmpEngine,
+            authData,
+            transportTarget,
+            ContextData(),
+            ObjectType(ObjectIdentity(start_oid)),
+            lexicographicMode=False,
+            maxCalls=100,  # Safety limit
+        )
+        async for errorIndication, errorStatus, errorIndex, varBinds in iterator:
+            if errorIndication or errorStatus:
+                break
 
     # Line 97-109
-    errorIndication, errorStatus, errorIndex, varBinds = await getCmd(
+    errorIndication, errorStatus, errorIndex, varBinds = await get_cmd(
         snmpEngine,
         authData,
         transportTarget,
@@ -128,7 +128,7 @@ async def main():
     )
 
     # Line 111-124
-    errorIndication, errorStatus, errorIndex, varBinds = await getCmd(
+    errorIndication, errorStatus, errorIndex, varBinds = await get_cmd(
         snmpEngine,
         authData,
         transportTarget,
@@ -155,9 +155,9 @@ async def main():
                 print(f"Uptime : {val}")
 
     # Line 148-160
-    # Collect all rows from walkCmd for 1.3.6.1.2.1.2.2.1.2
+    # Collect all rows from walk_cmd for 1.3.6.1.2.1.2.2.1.2
     varBindTable = []
-    iterator = walkCmd(
+    iterator = walk_cmd(
         snmpEngine,
         authData,
         transportTarget,
@@ -212,7 +212,7 @@ async def main():
                 ]
 
                 for i, oid in enumerate(oids_to_fetch):
-                    ei, es, ex, vb = await getCmd(
+                    ei, es, ex, vb = await get_cmd(
                         snmpEngine,
                         authData,
                         transportTarget,
