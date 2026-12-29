@@ -19,9 +19,9 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | bacs_battery | BACS Battery Checks | [2.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/bacs_battery) | [2.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/bacs_battery) |
 | cppm | CPPM Checks | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/cppm) | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/cppm) |
 | dell_powervault_me4 | Dell/EMC Powervault ME4 Storage Checks | [3.4.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/dell_powervault_me4) | [3.4.4](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/dell_powervault_me4) |
-| environmux_minilx | Environmux MiniLX | [1.0.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/environmux_minilx) | - |
+| environmux_minilx | Environmux MiniLX | [1.0.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/environmux_minilx) | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/environmux_minilx) |
 | extreme_hipath_wlc | Extreme HiPath WLC APs and Clients | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/extreme_hipath_wlc) | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/extreme_hipath_wlc) |
-| extreme_vsp_sensors | Extreme Networks VSP | [1.2.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/extreme_vsp_sensors) | - |
+| extreme_vsp_sensors | Extreme Networks VSP | [1.2.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/extreme_vsp_sensors) | [1.3.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/extreme_vsp_sensors) |
 | fail2ban | Fail2Ban Plugin | [2.3.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/fail2ban) | [2.3.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/fail2ban) |
 | fortigate_update | Fortigate Update | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/fortigate_update) | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/fortigate_update) |
 | huawei_dorado | Huawei Dorado Storage Checks | [1.1.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/huawei_dorado) | [1.1.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/huawei_dorado) |
