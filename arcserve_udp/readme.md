@@ -17,3 +17,4 @@ Changelog:
 - 2.3.0 - migrated bakery functions to agent folder
 - 2.3.1 - some compat changes for CMK 3.0
 - 2.3.2 - forgot small type changes
+- 2.3.3 - agent rules from older versions are migrated

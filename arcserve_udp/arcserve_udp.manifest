@@ -17,17 +17,18 @@
                 '2.2.5 - small format issues\n'
                 '2.3.0 - migrated bakery functions to agent folder\n'
                 '2.3.1 - some compat changes for CMK 3.0\n'
-                '2.3.2 - forgot small type changes\n',
+                '2.3.2 - forgot small type changes\n'
+                '2.3.3 - agent rules from older versions are migrated\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'cmk_addons_plugins': ['arcserve_udp/agent_based/udp_backup.py',
                                   'arcserve_udp/agent_based/udp_jobs.py',
-                                  'arcserve_udp/rulesets/arcserve_udp.py',
-                                  'arcserve_udp/rulesets/arcserve_udp_cee.py',
                                   'arcserve_udp/agents/arcserve_udp.ps1',
-                                  'arcserve_udp/bakery/arcserve_udp.py']},
+                                  'arcserve_udp/bakery/arcserve_udp.py',
+                                  'arcserve_udp/rulesets/arcserve_udp.py',
+                                  'arcserve_udp/rulesets/arcserve_udp_cee.py']},
  'name': 'arcserve_udp',
  'title': 'Arcserve UDP Job and Host status',
- 'version': '2.3.2',
+ 'version': '2.3.3',
  'version.min_required': '2.5.0b1',
- 'version.packaged': '2.5.0-2026.10.12',
+ 'version.packaged': 'cmk-mkp-tool 3.0.0',
  'version.usable_until': '3.1.0b1'}
