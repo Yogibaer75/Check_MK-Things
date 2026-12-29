@@ -22,7 +22,7 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | environmux_minilx | Environmux MiniLX | [1.0.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/environmux_minilx) | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/environmux_minilx) |
 | extreme_hipath_wlc | Extreme HiPath WLC APs and Clients | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/extreme_hipath_wlc) | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/extreme_hipath_wlc) |
 | extreme_vsp_sensors | Extreme Networks VSP | [1.2.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/extreme_vsp_sensors) | [1.3.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/extreme_vsp_sensors) |
-| fail2ban | Fail2Ban Plugin | [2.3.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/fail2ban) | [2.3.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/fail2ban) |
+| fail2ban | Fail2Ban Plugin | [2.3.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/fail2ban) | [2.4.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/fail2ban) |
 | fortigate_update | Fortigate Update | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/fortigate_update) | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/fortigate_update) |
 | huawei_dorado | Huawei Dorado Storage Checks | [1.1.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/huawei_dorado) | [1.1.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/huawei_dorado) |
 | huawei_wlc | Huawei WLC Check | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/huawei_wlc) | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/huawei_wlc) |
