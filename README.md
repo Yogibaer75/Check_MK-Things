@@ -13,7 +13,7 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | Plugin | Description | 2.3 / 2.4 | 2.5 |
 |---|---|---|---|
 | arcserve_backup2 | Classic Arcserve Backup Status | [1.1.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/arcserve_backup2) | [1.2.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/arcserve_backup2) |
-| arcserve_udp | Arcserve UDP Job and Host status | [2.2.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/arcserve_udp) | [2.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/arcserve_udp) |
+| arcserve_udp | Arcserve UDP Job and Host status | [2.2.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/arcserve_udp) | [2.3.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/arcserve_udp) |
 | aruba_cx_sensors | Aruba CX 6k Sensor Status | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/aruba_cx_sensors) | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/aruba_cx_sensors) |
 | aruba_instant_wlan | Aruba Instant WLAN Checks | [1.3.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/aruba_instant_wlan) | [1.3.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/aruba_instant_wlan) |
 | bacs_battery | BACS Battery Checks | [2.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/bacs_battery) | [2.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/bacs_battery) |
@@ -37,8 +37,8 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | redfish_extensions | Redfish Extensions | [1.3.10](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/redfish_extensions) | included in Checkmk |
 | sophosxg | SophosXG | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/sophosxg) | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/sophosxg) |
 | threepar_ssh | HPE 3par SSH special agent | [2.3.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/threepar_ssh) | [2.3.4](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/threepar_ssh) |
-| win_firewall_status | Windows Firewall Status | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/win_firewall_status) | [2.5.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/win_firewall_status) |
+| win_firewall_status | Windows Firewall Status | [2.4.6](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/win_firewall_status) | [2.5.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/win_firewall_status) |
 | windows_dedup | Windows Volume Deduplication Status | [1.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/windows_dedup) | [1.4.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/windows_dedup) |
-| windows_patch_day | Windows Patch Day | [2.3.8](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/windows_patch_day) | [2.4.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/windows_patch_day) |
+| windows_patch_day | Windows Patch Day | [2.3.8](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/windows_patch_day) | [2.4.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/windows_patch_day) |
 
 The exact version requirements are listed in the readme of the branch.
