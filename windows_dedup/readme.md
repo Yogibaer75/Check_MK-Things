@@ -9,3 +9,4 @@ This check is monitoring the dedup savings and the real data size of dedup volum
 - 1.3.0 - migrated to new plugin structure
 - 1.3.1 - bakery script was missing
 - 1.3.2 - fixed typo
+- 1.3.3 - removed metric already defined by Checkmk

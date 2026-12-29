@@ -21,12 +21,7 @@ metric_dedup_savings = metrics.Metric(
     color=metrics.Color.CYAN,
 )
 
-metric_dedup_uncommitted = metrics.Metric(
-    name="uncommitted",
-    title=Title("Raw data size"),
-    unit=metrics.Unit(metrics.IECNotation("B")),
-    color=metrics.Color.BROWN,
-)
+# the metric "uncommitted" is already defined by Checkmk
 
 # windows_dedup_perfvarnames = ["fs_size", "growth", "trend",
 #                               "provisining", "uncommitted", "savings"]
