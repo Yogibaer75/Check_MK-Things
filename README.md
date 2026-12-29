@@ -1,6 +1,6 @@
 # Checkmk Plugins
 
-Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch, this one is for **Checkmk 2.5** (`cmk2.5`).
+Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch, this one is for **Checkmk 3.0** (`cmk3.0`).
 
 Every directory contains one plugin: the source files, the built MKP, its manifest and a readme.
 
