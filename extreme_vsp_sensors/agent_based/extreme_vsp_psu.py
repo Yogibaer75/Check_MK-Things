@@ -16,7 +16,7 @@ from cmk.agent_based.v2 import (
     all_of,
     startswith,
 )
-from cmk.plugins.lib.netextreme import DETECT_NETEXTREME
+from cmk.plugins.netextreme.lib import DETECT_NETEXTREME
 
 DETECT_VSP = all_of(
     startswith(".1.3.6.1.2.1.1.2.0", ".1.3.6.1.4.1.1916.2.325"),

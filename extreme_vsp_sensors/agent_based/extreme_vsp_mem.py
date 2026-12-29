@@ -10,7 +10,7 @@ from cmk.agent_based.v2 import (
     all_of,
     startswith,
 )
-from cmk.plugins.lib.netextreme import DETECT_NETEXTREME
+from cmk.plugins.netextreme.lib import DETECT_NETEXTREME
 
 Section = Mapping[str, float]
 

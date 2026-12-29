@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-from typing import Mapping, Optional, Tuple
+from typing import Any, Mapping, Optional
 
 from cmk.agent_based.v2 import (
     CheckPlugin,
@@ -15,8 +15,7 @@ from cmk.agent_based.v2 import (
     check_levels,
     startswith,
 )
-from cmk.plugins.lib.netextreme import DETECT_NETEXTREME
-from pytest import param
+from cmk.plugins.netextreme.lib import DETECT_NETEXTREME
 
 Section = Mapping[str, float]
 
@@ -40,19 +39,12 @@ def discovery_extreme_vsp_cpu(section: Section) -> DiscoveryResult:
 
 
 def check_extreme_vsp_cpu(
-    params: Mapping[str, Optional[Tuple[float, float]]],
+    params: Mapping[str, Any],
     section: Section,
 ) -> CheckResult:
-    if params.get("cpu_util") is None:
-        levels = ("no_levels", None)
-    elif not isinstance(params.get("cpu_util", (80, 90))[0], str):
-        levels = ("fixed", params.get("cpu_util", (80, 90)))
-    else:
-        levels = params.get("cpu_util")
-
     yield from check_levels(
         value=section["cpu_util"],
-        levels_upper=levels,
+        levels_upper=params["cpu_util"],
         metric_name="util",
         label="CPU utilization",
         render_func=lambda x: f"{x:.1f}%",
@@ -76,6 +68,6 @@ check_plugin_extreme_vsp_cpu = CheckPlugin(
     service_name="CPU utilization",
     discovery_function=discovery_extreme_vsp_cpu,
     check_function=check_extreme_vsp_cpu,
-    check_default_parameters={"cpu_util": None},
+    check_default_parameters={"cpu_util": ("no_levels", None)},
     check_ruleset_name="extreme_vsp_cpu",
 )
