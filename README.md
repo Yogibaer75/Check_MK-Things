@@ -22,6 +22,7 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [huawei_wlc](huawei_wlc/) | Huawei WLC Check | `cmk_addons/plugins` |
 | [hyperv_cluster](hyperv_cluster/) | Hyper-V cluster and VM checks | `cmk/plugins` |
 | [netbackup_jobs](netbackup_jobs/) | Netbackup Jobs | `cmk_addons/plugins` |
+| [npt](npt/) | NPT Special Agent und Checks | `cmk_addons/plugins` |
 | [oracle_ilom](oracle_ilom/) | Oracle ILOM Checks | `cmk_addons/plugins` |
 | [prism_v4](prism_v4/) | Nutanix Prism checks for API v4 | `cmk/plugins` |
 | [sophosxg](sophosxg/) | SophosXG | `cmk_addons/plugins` |
