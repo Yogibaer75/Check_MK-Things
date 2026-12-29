@@ -127,9 +127,9 @@ def agent_macmon_main(args: Args) -> None:
         )
 
 
-def main() -> None:
+def main() -> int:
     """special agent main"""
-    special_agent_main(parse_arguments, agent_macmon_main)
+    return special_agent_main(parse_arguments, agent_macmon_main)
 
 
 if __name__ == "__main__":

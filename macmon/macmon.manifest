@@ -2,7 +2,8 @@
            'andreas.doehler@gmail.com)',
  'description': '2.0.0 ported to CMK 2.3\n'
                 '2.1.0 ported to CMK 2.3 API\n'
-                '2.1.1 fixed agent crash if there are unauthorized devices\n',
+                '2.1.1 fixed agent crash if there are unauthorized devices, '
+                'agent errors are now reported\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'cmk_addons_plugins': ['macmon/agent_based/macmon_unauth.py',
                                   'macmon/libexec/agent_macmon',
