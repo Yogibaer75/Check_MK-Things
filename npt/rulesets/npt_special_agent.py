@@ -7,6 +7,8 @@ from cmk.rulesets.v1.form_specs import (
     DictElement,
     Dictionary,
     Integer,
+    Password,
+    String,
     validators,
 )
 from cmk.rulesets.v1.rule_specs import Topic, SpecialAgent
@@ -16,6 +18,27 @@ def _valuespec_special_agents_npt_special() -> Dictionary:
     return Dictionary(
         title=Title("Check Interfaces of ECI NPT"),
         elements={
+            "username": DictElement(
+                parameter_form=String(
+                    title=Title("SNMPv3 user name"),
+                    custom_validate=(validators.LengthInRange(min_value=1),),
+                ),
+                required=True,
+            ),
+            "auth_key": DictElement(
+                parameter_form=Password(
+                    title=Title("SNMPv3 authentication key"),
+                    help_text=Help("The agent uses SHA-1 for the authentication."),
+                ),
+                required=True,
+            ),
+            "priv_key": DictElement(
+                parameter_form=Password(
+                    title=Title("SNMPv3 privacy key"),
+                    help_text=Help("The agent uses AES-128 for the encryption."),
+                ),
+                required=True,
+            ),
             "timeout": DictElement(
                 parameter_form=Integer(
                     title=Title("Connection timeout"),

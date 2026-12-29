@@ -8,7 +8,9 @@
                 '2.0.0 - start CMK 2.3 API migration\n'
                 '2.1.0 - pysnmp migration 6.2\n'
                 '2.1.3 - formatting & removed obsolete files\n'
-                '2.2.0 - CMK 2.5, pysnmp migration 7.1\n',
+                '2.2.0 - CMK 2.5, pysnmp migration 7.1\n'
+                '2.3.0 - SNMPv3 credentials are configured in the rule, '
+                'existing rules must be edited\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'cmk_addons_plugins': ['npt/agent_based/npt_special.py',
                                   'npt/graphing/npt_special.py',
@@ -17,7 +19,7 @@
                                   'npt/server_side_calls/agent_npt_special.py']},
  'name': 'npt',
  'title': 'NPT Special Agent und Checks',
- 'version': '2.2.0',
+ 'version': '2.3.0',
  'version.min_required': '2.5.0b1',
  'version.packaged': 'cmk-mkp-tool 3.0.0',
  'version.usable_until': '3.1.0b1'}

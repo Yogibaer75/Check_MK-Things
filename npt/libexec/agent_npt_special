@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
+import argparse
 import asyncio
-import getopt
 import os
 import sys
 
@@ -12,6 +12,11 @@ from pysnmp.hlapi.asyncio import (
 )
 from pysnmp.hlapi.asyncio import ObjectType, ObjectIdentity
 from pysnmp.hlapi.asyncio import get_cmd, walk_cmd
+
+from cmk.password_store.v1_unstable import (
+    parser_add_secret_option,
+    resolve_secret_option,
+)
 
 slot_map = {
     "6": "M01",
@@ -27,53 +32,43 @@ slot_map = {
 }
 
 
-def usage():
-    sys.stderr.write(
-        """ECI NPT Agent
-
-USAGE: agent_npt_special [OPTIONS] HOST
-       agent_npt_special -h
-
-ARGUMENTS:
-  HOST                          Host name or IP address of your NPT
-
-OPTIONS:
-  -h, --help                    Show this help message and exit
-  -t, --timeout SEC             Set the network timeout to <SEC> seconds.
-                                Default is 10 seconds. Note: the timeout is not
-                                applied to the whole check, instead it is used for
-                                each API query.
-  --debug                       Debug mode: let Python exceptions come through
-"""
+def parse_arguments():
+    parser = argparse.ArgumentParser(prog="agent_npt_special", description="ECI NPT Agent")
+    parser.add_argument("host", help="Host name or IP address of your NPT")
+    parser.add_argument(
+        "-t",
+        "--timeout",
+        type=int,
+        default=10,
+        metavar="SEC",
+        help="Network timeout in seconds, default is 10. It is not applied to the "
+        "whole check, instead it is used for each API query.",
     )
+    parser.add_argument("--username", help="SNMPv3 user name")
+    parser_add_secret_option(
+        parser, long="--authkey", help="SNMPv3 authentication key (SHA-1)", required=False
+    )
+    parser_add_secret_option(
+        parser, long="--privkey", help="SNMPv3 privacy key (AES-128)", required=False
+    )
+    parser.add_argument(
+        "--debug", action="store_true", help="Debug mode: let Python exceptions come through"
+    )
+    return parser.parse_args()
 
 
 async def main():
-    short_options = "ht:"
-    long_options = ["help", "timeout=", "debug"]
-
-    host_address = None
-    opt_timeout = 10
-    try:
-        opts, args = getopt.getopt(sys.argv[1:], short_options, long_options)
-    except getopt.GetoptError as err:
-        sys.stderr.write(f"{err}\n")
-        sys.exit(1)
-
-    for o, a in opts:
-        if o in ["-t", "--timeout"]:
-            opt_timeout = int(a)
-        elif o in ["-h", "--help"]:
-            usage()
-            sys.exit(0)
-
-    if len(args) == 1:
-        host_address = args[0]
-    elif not args:
-        sys.stderr.write("ERROR: No host given.\n")
-        sys.exit(1)
-    else:
-        sys.stderr.write("ERROR: Please specify exactly one host.\n")
+    args = parse_arguments()
+    host_address = args.host
+    if (
+        not args.username
+        or not (args.authkey or args.authkey_id)
+        or not (args.privkey or args.privkey_id)
+    ):
+        sys.stderr.write(
+            "ERROR: SNMPv3 credentials missing. Please enter user name, authentication key "
+            "and privacy key in the rule 'Check Interfaces of ECI NPT'.\n"
+        )
         sys.exit(1)
 
     # Use 'ping -n 1' on Windows, 'ping -c 1' on Linux
@@ -91,15 +86,15 @@ async def main():
 
     snmpEngine = SnmpEngine()
     authData = UsmUserData(
-        "authuser",
-        authKey="authkey123",
-        privKey="privkey12345",
+        args.username,
+        authKey=resolve_secret_option(args, "authkey").reveal(),
+        privKey=resolve_secret_option(args, "privkey").reveal(),
         authProtocol=usmHMACSHAAuthProtocol,
         privProtocol=usmAesCfb128Protocol,
     )
 
     transportTarget = await UdpTransportTarget.create(
-        (host_address, 161), timeout=opt_timeout, retries=3
+        (host_address, 161), timeout=args.timeout, retries=3
     )
 
     # Initial walks (seem to be used for discovery/caching in original script?)
@@ -139,7 +134,7 @@ async def main():
     )
 
     if errorIndication:
-        print(errorIndication)
+        sys.stderr.write(f"ERROR: {errorIndication}\n")
         sys.exit(3)
     elif errorStatus:
         print(
