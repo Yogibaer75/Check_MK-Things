@@ -12,15 +12,20 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [aruba_instant_wlan](aruba_instant_wlan/) | Aruba Instant WLAN Checks | `cmk_addons/plugins` |
 | [bacs_battery](bacs_battery/) | BACS Battery Checks | `cmk_addons/plugins` |
 | [cppm](cppm/) | CPPM Checks | `cmk_addons/plugins` |
+| [dell_powervault_me4](dell_powervault_me4/) | Dell/EMC Powervault ME4 Storage Checks | `cmk_addons/plugins` |
 | [extreme_hipath_wlc](extreme_hipath_wlc/) | Extreme HiPath WLC APs and Clients | `cmk_addons/plugins` |
 | [fail2ban](fail2ban/) | Fail2Ban Plugin | `cmk_addons/plugins` |
 | [fortigate_update](fortigate_update/) | Fortigate Update | `cmk_addons/plugins` |
 | [huawei_dorado](huawei_dorado/) | Huawei Dorado Storage Checks | `cmk_addons/plugins` |
 | [huawei_wlc](huawei_wlc/) | Huawei WLC Check | `cmk_addons/plugins` |
 | [hyperv_cluster](hyperv_cluster/) | Hyper-V cluster and VM checks | `cmk/plugins` |
+| [netbackup_jobs](netbackup_jobs/) | Netbackup Jobs | `cmk_addons/plugins` |
+| [oracle_ilom](oracle_ilom/) | Oracle ILOM Checks | `cmk_addons/plugins` |
 | [prism_v4](prism_v4/) | Nutanix Prism checks for API v4 | `cmk/plugins` |
 | [sophosxg](sophosxg/) | SophosXG | `cmk_addons/plugins` |
+| [threepar_ssh](threepar_ssh/) | HPE 3par SSH special agent | `cmk_addons/plugins` |
 | [win_firewall_status](win_firewall_status/) | Windows Firewall Status | `cmk_addons/plugins` |
+| [windows_dedup](windows_dedup/) | Windows Volume Deduplication Status | `cmk_addons/plugins` |
 | [windows_patch_day](windows_patch_day/) | Windows Patch Day | `cmk_addons/plugins` |
 
 Plugins below `cmk/plugins` share the namespace of the plugins shipped with Checkmk and can override them.
