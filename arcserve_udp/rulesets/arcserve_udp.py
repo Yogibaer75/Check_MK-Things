@@ -1,29 +1,28 @@
 #!/usr/bin/env python3
-# -*- encoding: utf-8; py-indent-offset: 4 -*-
 
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 
 # License: GNU General Public License v2
 
-from cmk.rulesets.v1 import Title
-from cmk.rulesets.v1.form_specs import (
+from cmk.rulesets.v1 import Title  # type: ignore[import]
+from cmk.rulesets.v1.form_specs import (  # type: ignore[import]
     DefaultValue,
     DictElement,
     Dictionary,
     InputHint,
     Integer,
     LevelDirection,
-    migrate_to_integer_simple_levels,
     ServiceState,
     SimpleLevels,
     String,
+    migrate_to_integer_simple_levels,
 )
-from cmk.rulesets.v1.rule_specs import (
+from cmk.rulesets.v1.rule_specs import (  # type: ignore[import]
     CheckParameters,
-    Topic,
+    Help,
     HostAndItemCondition,
     LengthInRange,
-    Help,
+    Topic,
 )
 
 
@@ -34,7 +33,8 @@ def _parameter_valuespec_arcserve_udp_jobs():
                 parameter_form=SimpleLevels(
                     title=Title("Backup age"),
                     help_text=Help(
-                        "The age of the last backup in hours. The value is calculated from the last backup time."
+                        "The age of the last backup in hours."
+                        "The value is calculated from the last backup time."
                     ),
                     migrate=migrate_to_integer_simple_levels,
                     form_spec_template=Integer(unit_symbol="hours"),
@@ -71,7 +71,8 @@ def _parameter_valuespec_arcserve_udp_backup():
                 parameter_form=SimpleLevels(
                     title=Title("maximal amount of recovery points"),
                     help_text=Help(
-                        "The maximum number of restore points that are available for the last backup."
+                        "The maximum number of restore points"
+                        "that are available for the last backup."
                     ),
                     form_spec_template=Integer(unit_symbol="restore points"),
                     migrate=migrate_to_integer_simple_levels,
@@ -83,7 +84,8 @@ def _parameter_valuespec_arcserve_udp_backup():
                 parameter_form=SimpleLevels(
                     title=Title("minimal amount of recovery points"),
                     help_text=Help(
-                        "The minimum number of restore points that are available for the last backup."
+                        "The minimum number of restore points"
+                        "that are available for the last backup."
                     ),
                     form_spec_template=Integer(unit_symbol="restore points"),
                     migrate=migrate_to_integer_simple_levels,

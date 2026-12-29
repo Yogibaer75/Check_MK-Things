@@ -6,22 +6,24 @@
 
 # License: GNU General Public License v2
 
-from cmk.agent_based.v2 import (
-    SimpleSNMPSection,
+from collections.abc import Sequence
+
+from cmk.agent_based.v2 import (  # type: ignore
+    SNMPSection,
     SNMPTree,
     StringTable,
-    any_of,
-    startswith,
 )
-from cmk.plugins.lib.wlc_clients import ClientsTotal, WlcClientsSection
+from cmk.plugins.lib.wlc_clients import ClientsTotal, WlcClientsSection  # type: ignore
+from cmk_addons.plugins.aruba_instant_wlan.lib import DETECT_ARUBA_INSTANT_WLC  # type: ignore
 
 
 def parse_aruba_instant_wlc_clients(
-    string_table: StringTable,
+    string_table: Sequence[StringTable],
 ) -> WlcClientsSection[ClientsTotal]:
     """parse wlc client data"""
     section: WlcClientsSection[ClientsTotal] = WlcClientsSection()
-    for ssid_name, ssid_state, num_clients_str in string_table:
+
+    for ssid_name, ssid_state, num_clients_str in string_table[0]:
         if ssid_name == "":
             continue
         if int(ssid_state) == 1:
@@ -32,21 +34,21 @@ def parse_aruba_instant_wlc_clients(
     return section
 
 
-snmp_section_aruba_instant_wlc_clients = SimpleSNMPSection(
+snmp_section_aruba_instant_wlc_clients: SNMPSection[
+    StringTable, WlcClientsSection[ClientsTotal]
+] = SNMPSection(
     name="aruba_instant_wlc_clients",
-    parsed_section_name="wlc_clients",
-    detect=any_of(
-        startswith(".1.3.6.1.2.1.1.2.0", ".1.3.6.1.4.1.14823.1.2.111"),
-        startswith(".1.3.6.1.2.1.1.2.0", ".1.3.6.1.4.1.14823.1.2.71"),
-        startswith(".1.3.6.1.2.1.1.2.0", ".1.3.6.1.4.1.14823.1.2.137"),
-    ),
+    detect=DETECT_ARUBA_INSTANT_WLC,
     parse_function=parse_aruba_instant_wlc_clients,
-    fetch=SNMPTree(
-        base=".1.3.6.1.4.1.14823.2.3.3.1.1.7.1",
-        oids=[
-            "2",  # SSIDName
-            "3",  # SSIDState
-            "4",  # connected Clients
-        ],
-    ),
+    parsed_section_name="wlc_clients",
+    fetch=[
+        SNMPTree(
+            base=".1.3.6.1.4.1.14823.2.3.3.1.1.7.1",
+            oids=[
+                "2",  # SSIDName
+                "3",  # SSIDState
+                "4",  # connected Clients
+            ],
+        ),
+    ],
 )

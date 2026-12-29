@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- encoding: utf-8; py-indent-offset: 4 -*-
 
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 
@@ -12,9 +11,10 @@
 #
 
 import datetime as dt
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
-from cmk.agent_based.v2 import (
+from cmk.agent_based.v2 import (  # type: ignore[import]
     AgentSection,
     CheckPlugin,
     CheckResult,
@@ -39,7 +39,7 @@ def parse_udp_jobs(string_table: StringTable) -> Mapping[str, Mapping[str, Any]]
     5. Job Size
     6. Job Method
     """
-    parsed = {}
+    parsed: dict[str, dict[str, Any]] = {}
     for line in string_table:
         if line[1] != "":
             parsed.setdefault(
@@ -60,8 +60,8 @@ agent_section_udp_jobs = AgentSection(
 )
 
 
-def _udp_job_age(timedelta):
-    return timedelta.days * 24 + int(timedelta.seconds / 3600)
+def _udp_job_age(timedelta: dt.timedelta) -> int:
+    return int(timedelta.days * 24 + int(timedelta.seconds / 3600))
 
 
 def discovery_udp_jobs(section) -> DiscoveryResult:
@@ -141,14 +141,14 @@ def check_udp_jobs(item: str, params: Mapping[str, Any], section) -> CheckResult
             else:
                 backup_age = dt.datetime.now() - last_backup
 
-            backup_age = _udp_job_age(backup_age)
+            backup_hours = _udp_job_age(backup_age)
             status, name = udp_job_status.get(job_status, (3, "Unknown"))
             msgtext += f" with state {name}"
             method = udp_job_method.get(job_method, f"unknown (!!!) id {job_method}")
             yield Result(state=State(status), summary=msgtext)
 
             yield from check_levels(
-                int(backup_age * 3600),
+                int(backup_hours * 3600),
                 levels_upper=("fixed", (warn * 3600, crit * 3600)),
                 render_func=render.timespan,
                 notice_only=True,

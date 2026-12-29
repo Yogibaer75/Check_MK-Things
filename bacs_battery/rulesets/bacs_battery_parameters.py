@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-# -*- encoding: utf-8; py-indent-offset: 4 -*-
 """parameters for BACS battery check"""
 
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from cmk.rulesets.v1 import Title
-from cmk.rulesets.v1.form_specs import (
+from cmk.rulesets.v1 import Title  # type: ignore[import]
+from cmk.rulesets.v1.form_specs import (  # type: ignore[import]
     DictElement,
     Dictionary,
     Float,
@@ -16,7 +15,7 @@ from cmk.rulesets.v1.form_specs import (
     String,
     migrate_to_float_simple_levels,
 )
-from cmk.rulesets.v1.rule_specs import (
+from cmk.rulesets.v1.rule_specs import (  # type: ignore[import]
     CheckParameters,
     Help,
     HostAndItemCondition,
@@ -87,6 +86,18 @@ def _parameter_valuespec_bacs_battery():
                     migrate=migrate_to_float_simple_levels,
                     prefill_fixed_levels=InputHint((15.00, 18.00)),
                     level_direction=LevelDirection.UPPER,
+                ),
+            ),
+            "resistance_lower": DictElement(
+                parameter_form=SimpleLevels(
+                    title=Title("Lower Levels for inside Resistance"),
+                    help_text=Help(
+                        "The resistance of the battery. The value is in mOhm.",
+                    ),
+                    form_spec_template=Float(unit_symbol="mOhm"),
+                    migrate=migrate_to_float_simple_levels,
+                    prefill_fixed_levels=InputHint((0, 0)),
+                    level_direction=LevelDirection.LOWER,
                 ),
             ),
         }

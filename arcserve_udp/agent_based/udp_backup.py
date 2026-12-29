@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- encoding: utf-8; py-indent-offset: 4 -*-
 
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 
@@ -11,9 +10,10 @@
 # 2|server2||||
 #
 
-from typing import Mapping, Any
+from collections.abc import Mapping
+from typing import Any
 
-from cmk.agent_based.v2 import (
+from cmk.agent_based.v2 import (  # type: ignore[import]
     AgentSection,
     CheckPlugin,
     CheckResult,
@@ -37,7 +37,7 @@ def parse_udp_backup(string_table: StringTable) -> Mapping[str, Mapping[str, Any
     5. RecPoint Status
     6. RecPoint Count
     """
-    parsed = {}
+    parsed: dict[str, dict[str, Any]] = {}
     for line in string_table:
         if line[1] != "":
             parsed.setdefault(

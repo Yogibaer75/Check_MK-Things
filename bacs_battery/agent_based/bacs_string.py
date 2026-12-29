@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-# -*- encoding: utf-8; py-indent-offset: 4 -*-
 """check for BACS battery string status"""
 
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
-from cmk.agent_based.v2 import (
+from cmk.agent_based.v2 import (  # type: ignore[import]
     CheckPlugin,
     CheckResult,
     DiscoveryResult,
@@ -89,7 +89,7 @@ def check_bacs_string(item: str, params, section: Section) -> CheckResult:
     )
     yield from check_levels(
         float(data.get("power", 0)),
-        levels_upper=(0.01, 0.01),
+        levels_upper=("fixed", (0.01, 0.01)),
         metric_name="power",
         label="Battery Power",
         render_func=lambda v: f"{v:.2f}A",

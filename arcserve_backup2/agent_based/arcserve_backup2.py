@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-# -*- encoding: utf-8; py-indent-offset: 4 -*-
 
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 
 # License: GNU General Public License v2
 
-# Example Output:
+# Example Output:  # type: ignore[line-too-long]
 # <<<arcserver_backup2:sep(124)>>>
 # jobid|logtime|serverhost|agenthost|msgtextid|msgtext
 # 9034|02.01.2024 12:03:43|BACK02||4354|Vorgang Datenbank bereinigen erfolgreich
-# 9034|02.01.2024 12:00:01|BACK02||7936|Ausführung von Job Datenbank bereinigen geplant für 02.01.24 um 12:00.
+# 9034|02.01.2024 12:00:01|BACK02||7936|Ausführung von Job Datenbank bereinigen geplant für 02.01.24 um 12:00.  # noqa: E501
 #
 
-from typing import Any, Mapping
-
-from cmk.agent_based.v2 import (
+from cmk.agent_based.v2 import (  # type: ignore[import]
     AgentSection,
     CheckPlugin,
     CheckResult,
@@ -25,11 +22,11 @@ from cmk.agent_based.v2 import (
     StringTable,
 )
 
-Section = Mapping[str, Any]
+Section = dict[int, dict[str, list[str]]]
 
 
 def parse_arcserve_backup2(string_table: StringTable) -> Section:
-    parsed = {}
+    parsed: dict[int, dict[str, list[str]]] = {}
     headers = string_table[0]
     for line in string_table[1:]:
         data_dict = dict(zip(headers, line))
@@ -71,34 +68,34 @@ def check_arcserve_backup2(section: Section) -> CheckResult:
     database_cleanup_found = False
     for job, data in section.items():
         status = 0
-        if "4354" in data.keys() and "7936" in data.keys():
+        if "4354" in data and "7936" in data:
             if [
                 i for i in data.get("4354", "") if "Datenbank bereinigen" in i
             ] and database_cleanup_found:
                 continue
             message = (
-                f"ID {job} - {data.get('7936', [''])[0].replace('--- - ', '')}",
-                f"- {data.get('4354', '')[0].replace('--- - ', '')}",
+                f"ID {job} - {data.get('7936', [''])[0].replace('--- - ', '')}" \
+                f"- {data.get('4354', '')[0].replace('--- - ', '')}"
             )
             if not [i for i in data.get("4354", "") if "erfolgreich" in i]:
                 status = 1
-                failed_ids.append(job)
+                failed_ids.append(str(job))
             if [i for i in data.get("4354", "") if "Datenbank bereinigen" in i]:
                 database_cleanup_found = True
-        elif "4354" in data.keys() and "4498" in data.keys():
+        elif "4354" in data and "4498" in data:
             message = (
-                f"ID {job} - {data.get('4498', [''])[0].replace('--- - ', '')}",
-                f" - {data.get('4354', '')[0].replace('--- - ', '')}",
+                f"ID {job} - {data.get('4498', [''])[0].replace('--- - ', '')}" \
+                f" - {data.get('4354', '')[0].replace('--- - ', '')}"
             )
             if not [i for i in data.get("4354", "") if "erfolgreich" in i]:
                 status = 1
-                failed_ids.append(f"{job}")
-        elif "4354" in data.keys():
+                failed_ids.append(str(job))
+        elif "4354" in data:
             continue
         else:
             message = (
-                f"ID {job} - {data.get('4498', [''])[0].replace('--- - ', '')}",
-                " started but not finished until now",
+                f"ID {job} - {data.get('4498', [''])[0].replace('--- - ', '')}" \
+                " started but not finished until now"
             )
         worst = max(status, worst)
         yield Result(state=State(status), notice=message)

@@ -5,8 +5,9 @@
 # License: GNU General Public License v2
 
 from pathlib import Path
-from typing import Any, Dict
-from cmk.base.plugins.bakery.bakery_api.v1 import (
+from typing import Any
+
+from cmk.base.plugins.bakery.bakery_api.v1 import (  # type: ignore[import]
     FileGenerator,
     OS,
     Plugin,
@@ -14,7 +15,7 @@ from cmk.base.plugins.bakery.bakery_api.v1 import (
 )
 
 
-def get_arcserve_backup2_files(conf: Dict[str, Any]) -> FileGenerator:
+def get_arcserve_backup2_files(conf: dict[str, Any]) -> FileGenerator:
     """insert ps1 script into agent"""
 
     if not conf.get("deploy"):

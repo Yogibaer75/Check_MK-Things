@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# -*- encoding: utf-8; py-indent-offset: 4 -*-
 """check for BACS battery status"""
 
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
-from typing import Any, List, Mapping
+from collections.abc import Mapping, Sequence
+from typing import Any
 
-from cmk.agent_based.v2 import (
+from cmk.agent_based.v2 import (  # type: ignore[import]
     CheckPlugin,
     CheckResult,
     DiscoveryResult,
@@ -24,12 +24,13 @@ bacs_battery_default_levels = {
     "temp": ("fixed", (40, 50)),
     "temp_lower": ("fixed", (10, 5)),
     "resistance": ("fixed", (15, 18)),
+    "resistance_lower": ("fixed", (0, 0)),
 }
 
 Section = Mapping[str, Any]
 
 
-def parse_bacs_battery(string_table: List[StringTable]) -> Section:
+def parse_bacs_battery(string_table: Sequence[StringTable]) -> Section:
     """parse data into dict"""
     scale_temp = 10.0
     scale_volt = 100.0
@@ -109,6 +110,7 @@ def check_bacs_battery(item: str, params, section: Section) -> CheckResult:
     yield from check_levels(
         bat_res,
         levels_upper=params.get("resistance", ("no_levels", None)),
+        levels_lower=params.get("resistance_lower", ("no_levels", None)),
         metric_name="resistance",
         label="Resistance",
         render_func=lambda v: f"{v:.2f}mOhm",
