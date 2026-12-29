@@ -7,7 +7,7 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | Plugin | Description | Version | Requires | Usable until (excl.) |
 |---|---|---|---|---|
 | [arcserve_backup2](arcserve_backup2/) | Classic Arcserve Backup Status | 1.1.5 | 2.3.0b1 | - |
-| [arcserve_udp](arcserve_udp/) | Arcserve UDP Job and Host status | 2.2.5 | 2.3.0b1 | - |
+| [arcserve_udp](arcserve_udp/) | Arcserve UDP Job and Host status | 2.2.6 | 2.3.0b1 | - |
 | [aruba_cx_sensors](aruba_cx_sensors/) | Aruba CX 6k Sensor Status | 2.4.5 | 2.4.0b1 | - |
 | [aruba_instant_wlan](aruba_instant_wlan/) | Aruba Instant WLAN Checks | 1.3.5 | 2.3.0b1 | 3.1.0b1 |
 | [bacs_battery](bacs_battery/) | BACS Battery Checks | 2.3.2 | 2.3.0b1 | - |

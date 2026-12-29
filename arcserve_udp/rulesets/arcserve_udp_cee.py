@@ -13,6 +13,11 @@ from cmk.rulesets.v1.form_specs import (  # type: ignore[import]
 from cmk.rulesets.v1.rule_specs import AgentConfig, Topic  # type: ignore[import]
 
 
+def _migrate_deploy(value: object) -> dict[str, object]:
+    """rules created with the old GUI API contain only True or None"""
+    return value if isinstance(value, dict) else {"deploy": bool(value)}
+
+
 def _valuespec_agent_config_arcserve_udp():
     return Dictionary(
         title=Title("Arcserve UDP backup status (Windows)"),
@@ -20,6 +25,7 @@ def _valuespec_agent_config_arcserve_udp():
             "This rule deploys the agent plugin <tt>arcserve_udp.ps1</tt> to check the backup and "
             "Restore point status of the Arcserve Backup Server."
         ),
+        migrate=_migrate_deploy,
         elements={
             "deploy": DictElement(
                 parameter_form=BooleanChoice(

@@ -18,7 +18,9 @@ from cmk.base.plugins.bakery.bakery_api.v1 import (  # type: ignore[import]
 def get_arcserve_udp_files(conf: dict[str, Any]) -> FileGenerator:
     """insert ps1 script into agent"""
 
-    if not conf.get("deploy"):
+    # rules created with the old GUI API contain only True or None
+    deploy = conf.get("deploy") if isinstance(conf, dict) else conf
+    if not deploy:
         return
 
     yield Plugin(base_os=OS.WINDOWS, source=Path("arcserve_udp.ps1"))

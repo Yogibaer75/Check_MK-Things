@@ -14,7 +14,8 @@
                 '2.2.2 - small migration bugs fixed\n'
                 '2.2.3 - formatting\n'
                 '2.2.4 - make mypy happy\n'
-                '2.2.5 - small format issues\n',
+                '2.2.5 - small format issues\n'
+                '2.2.6 - agent rules from older versions are migrated\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'agents': ['windows/plugins/arcserve_udp.ps1'],
            'cmk_addons_plugins': ['arcserve_udp/agent_based/udp_backup.py',
@@ -24,7 +25,7 @@
            'lib': ['python3/cmk/base/cee/plugins/bakery/arcserve_udp.py']},
  'name': 'arcserve_udp',
  'title': 'Arcserve UDP Job and Host status',
- 'version': '2.2.5',
+ 'version': '2.2.6',
  'version.min_required': '2.3.0b1',
  'version.packaged': '2.5.0-2026.10.12',
  'version.usable_until': None}

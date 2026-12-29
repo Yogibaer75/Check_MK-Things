@@ -14,3 +14,4 @@ Changelog:
 - 2.2.3 - formatting and params cleanup
 - 2.2.4 - make mypy happy
 - 2.2.5 - small format issues
+- 2.2.6 - agent rules from older versions are migrated
