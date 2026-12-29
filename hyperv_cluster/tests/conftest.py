@@ -7,7 +7,7 @@
 The tests need the Checkmk plug-in APIs. Run them with the Python environment
 of a Checkmk source checkout, for example:
 
-    ~/git/check_mk/.venv/bin/python -m pytest "check plugins 2.5/hyperv_cluster/tests"
+    ~/git/check_mk/.venv/bin/python -m pytest hyperv_cluster/tests
 """
 
 import importlib.machinery
@@ -18,7 +18,7 @@ from pathlib import Path
 import cmk.plugins
 
 _NAME = "cmk.plugins.hyperv_cluster"
-_FAMILY = Path(__file__).parent.parent / "cmk_plugins" / "hyperv_cluster"
+_FAMILY = Path(__file__).parent.parent
 
 _spec = importlib.machinery.ModuleSpec(_NAME, None, is_package=True)
 _spec.submodule_search_locations = [str(_FAMILY)]

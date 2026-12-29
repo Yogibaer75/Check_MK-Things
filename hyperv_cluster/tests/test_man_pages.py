@@ -12,7 +12,7 @@ import pytest
 from cmk.agent_based.v2 import CheckPlugin
 from cmk.utils import man_pages
 
-_FAMILY = Path(__file__).parent.parent / "cmk_plugins" / "hyperv_cluster"
+_FAMILY = Path(__file__).parent.parent
 _CHECKMAN = _FAMILY / "checkman"
 
 

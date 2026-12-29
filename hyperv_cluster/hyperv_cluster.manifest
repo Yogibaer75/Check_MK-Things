@@ -1,0 +1,82 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': '3.2.7 - small modifications for CMK 2.3\n'
+                '3.2.8 - hyperv-vm-nic fix if no data\n'
+                '3.2.9 - cluster-roles angepasst\n'
+                '3.2.10 - parsing hyperv_io angepasst\n'
+                '3.2.11 - more fixes\n'
+                '3.2.13 - next fix host io\n'
+                '3.2.13 - next fix :)\n'
+                '3.3.0 - migrated to CMK 2.3 API\n'
+                '3.3.1 - fixed params handling\n'
+                '3.3.2 - typo in check function\n'
+                '3.3.3 - some spelling corrected\n'
+                '3.3.5 - naming error in bakery rule\n'
+                '3.3.7 - default parameter problem with vm integration\n'
+                '3.3.8 - modified deployment rule for cluster plugin\n'
+                '3.3.10 - typo\n'
+                '3.3.11 - HyperV roles cluster check function added\n'
+                '3.3.15 - wrong default params fixed\n'
+                '3.3.16 - second fix for default params\n'
+                '3.3.17 - make mypy happy\n'
+                '3.4.2 - CMK 2.5 modifications\n'
+                '3.4.3 - fixed detection inside parse_hyperv\n'
+                '3.4.4 - same patchlevel as 2.4 version\n'
+                '3.4.5 - improved runtime of agent plugins\n'
+                '3.4.6 - fixed cluster role cluster function\n'
+                '3.4.7 - temp version\n'
+                '3.4.8 - replaced hyperv_host.ps1 with new version and '
+                'modified checks to support old and new one\n'
+                '3.4.9 - fixed date parsing for special formats\n'
+                '3.4.10 - mypy fixes\n'
+                '3.4.11 - mainlining migration\n'
+                '3.4.12 - added HW/SW inventory data\n'
+                '3.4.13 - ram parsing problem\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master',
+ 'files': {'cmk_plugins': ['hyperv_cluster/agent_based/hyperv_cluster_csv.py',
+                           'hyperv_cluster/agent_based/hyperv_cluster_disks.py',
+                           'hyperv_cluster/agent_based/hyperv_cluster_general.py',
+                           'hyperv_cluster/agent_based/hyperv_cluster_network.py',
+                           'hyperv_cluster/agent_based/hyperv_cluster_nodes.py',
+                           'hyperv_cluster/agent_based/hyperv_cluster_roles.py',
+                           'hyperv_cluster/agents/hyperv_cluster.ps1',
+                           'hyperv_cluster/agents/hyperv_host_csv_io.ps1',
+                           'hyperv_cluster/graphing/hyperv.py',
+                           'hyperv_cluster/lib.py',
+                           'hyperv_cluster/py.typed',
+                           'hyperv_cluster/agent_based/hyperv_vm_checkpoints.py',
+                           'hyperv_cluster/agent_based/hyperv_vm_general.py',
+                           'hyperv_cluster/agent_based/hyperv_vm_integration.py',
+                           'hyperv_cluster/agent_based/hyperv_vm_nic.py',
+                           'hyperv_cluster/agent_based/hyperv_vm_ram.py',
+                           'hyperv_cluster/agent_based/hyperv_vm_vhd.py',
+                           'hyperv_cluster/agents/hyperv_host.ps1',
+                           'hyperv_cluster/bakery/hyperv_collection.py',
+                           'hyperv_cluster/rulesets/hyperv_collection.py',
+                           'hyperv_cluster/agent_based/hyperv_node.py',
+                           'hyperv_cluster/agent_based/hyperv_host_io.py',
+                           'hyperv_cluster/checkman/hyperv_cluster_csv',
+                           'hyperv_cluster/checkman/hyperv_cluster_disks',
+                           'hyperv_cluster/checkman/hyperv_cluster_general',
+                           'hyperv_cluster/checkman/hyperv_cluster_network',
+                           'hyperv_cluster/checkman/hyperv_cluster_nodes',
+                           'hyperv_cluster/checkman/hyperv_cluster_roles',
+                           'hyperv_cluster/checkman/hyperv_host_io',
+                           'hyperv_cluster/checkman/hyperv_node',
+                           'hyperv_cluster/checkman/hyperv_vm_checkpoints',
+                           'hyperv_cluster/checkman/hyperv_vm_general',
+                           'hyperv_cluster/checkman/hyperv_vm_integration',
+                           'hyperv_cluster/checkman/hyperv_vm_integration_json',
+                           'hyperv_cluster/checkman/hyperv_vm_nic',
+                           'hyperv_cluster/checkman/hyperv_vm_ram',
+                           'hyperv_cluster/checkman/hyperv_vm_vhd_dynamic',
+                           'hyperv_cluster/checkman/hyperv_vm_vhd_fixed',
+                           'hyperv_cluster/rulesets/hyperv_cluster_roles.py',
+                           'hyperv_cluster/agent_based/hyperv_inventory.py',
+                           'hyperv_cluster/inventory_ui/hyperv.py']},
+ 'name': 'hyperv_cluster',
+ 'title': 'Hyper-V Cluster Checks',
+ 'version': '3.4.13',
+ 'version.min_required': '2.5.0b1',
+ 'version.packaged': '2.5.0p17',
+ 'version.usable_until': '3.1.0b1'}
