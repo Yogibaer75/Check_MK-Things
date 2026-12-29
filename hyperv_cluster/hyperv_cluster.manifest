@@ -31,7 +31,8 @@
                 '3.4.10 - mypy fixes\n'
                 '3.4.11 - mainlining migration\n'
                 '3.4.12 - added HW/SW inventory data\n'
-                '3.4.13 - ram parsing problem\n',
+                '3.4.13 - ram parsing problem\n'
+                '3.4.14 - VM NIC: discovered connection state is the default, fixed default params\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master',
  'files': {'cmk_plugins': ['hyperv_cluster/agent_based/hyperv_cluster_csv.py',
                            'hyperv_cluster/agent_based/hyperv_cluster_disks.py',

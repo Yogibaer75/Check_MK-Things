@@ -8,7 +8,8 @@ description:
  Microsoft Hyper-V. It shows the name, the connection state, whether the MAC
  address is dynamic, the virtual switch and the VLAN mode and ID of the adapter.
 
- By default the check is {WARN} if the adapter is not connected. The rule
+ By default the check is {WARN} if the connection state differs from the state
+ found during service discovery. The rule
  "Hyper-V VM network adapter" configures the expected connection state, the
  expected MAC configuration and the expected virtual switch, and the state if
  they do not match. By default a static MAC address or any virtual switch is
@@ -27,4 +28,4 @@ item:
 
 discovery:
  One service is created for each network adapter that reports a connection
- state.
+ state. The current connection state is stored as the expected state.

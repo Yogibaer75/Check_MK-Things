@@ -32,10 +32,6 @@ class NicParams(TypedDict, total=False):
 
 
 hyperv_vm_nic_default_params: Final[NicParams] = {
-    "connection_state": {
-        "connected": "true",
-        "state_if_not_expected": State.WARN.value,
-    },
     "dynamic_mac": {
         "dynamic_mac_enabled": "true",
         "state_if_not_expected": State.OK.value,
@@ -44,7 +40,6 @@ hyperv_vm_nic_default_params: Final[NicParams] = {
         "name": "",
         "state_if_not_expected": State.OK.value,
     },
-    "state": None,
 }
 
 
