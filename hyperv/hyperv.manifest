@@ -1,0 +1,55 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': '3.2.7 - small modifications for CMK 2.3\n'
+                '3.2.8 - hyperv-vm-nic fix if no data\n'
+                '3.2.9 - cluster-roles angepasst\n'
+                '3.2.10 - parsing hyperv_io angepasst\n'
+                '3.2.11 - more fixes\n'
+                '3.2.13 - next fix host io\n'
+                '3.2.13 - next fix :)\n'
+                '3.3.0 - migrated to CMK 2.3 API\n'
+                '3.3.1 - fixed params handling\n'
+                '3.3.2 - typo in check function\n'
+                '3.3.3 - some spelling corrected\n'
+                '3.3.5 - naming error in bakery rule\n'
+                '3.3.7 - default parameter problem with vm integration\n'
+                '3.3.8 - modified deployment rule for cluster plugin\n'
+                '3.3.10 - typo\n'
+                '3.3.11 - HyperV roles cluster check function added\n'
+                '3.3.15 - wrong default params fixed\n'
+                '3.3.16 - second fix for default params\n'
+                '3.3.17 - make mypy happy\n'
+                '3.3.19 - same patchlevel as 2.5 version\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master',
+ 'files': {'agents': ['windows/plugins/hyperv_cluster.ps1',
+                      'windows/plugins/hyperv_host.ps1',
+                      'windows/plugins/hyperv_host_csv_io.ps1'],
+           'cmk_addons_plugins': ['hyperv/agent_based/hyperv_cluster_csv.py',
+                                  'hyperv/agent_based/hyperv_cluster_disks.py',
+                                  'hyperv/agent_based/hyperv_cluster_general.py',
+                                  'hyperv/agent_based/hyperv_cluster_network.py',
+                                  'hyperv/agent_based/hyperv_cluster_nodes.py',
+                                  'hyperv/agent_based/hyperv_cluster_roles.py',
+                                  'hyperv/agent_based/hyperv_host_io_local.py',
+                                  'hyperv/agent_based/hyperv_host_io_remote.py',
+                                  'hyperv/agent_based/hyperv_vm_checkpoints.py',
+                                  'hyperv/agent_based/hyperv_vm_general.py',
+                                  'hyperv/agent_based/hyperv_vm_integration.py',
+                                  'hyperv/agent_based/hyperv_vm_nic.py',
+                                  'hyperv/agent_based/hyperv_vm_ram.py',
+                                  'hyperv/agent_based/hyperv_vm_vhd.py',
+                                  'hyperv/graphing/hyperv.py',
+                                  'hyperv/lib.py',
+                                  'hyperv/rulesets/hyperv_cluster_cee.py',
+                                  'hyperv/rulesets/hyperv_cluster_roles_wato.py',
+                                  'hyperv/rulesets/hyperv_vm_integration_wato.py',
+                                  'hyperv/rulesets/hyperv_vms_guestinfos_cee.py',
+                                  'hyperv/py.typed'],
+           'lib': ['check_mk/base/cee/plugins/bakery/hyperv_cluster.py',
+                   'check_mk/base/cee/plugins/bakery/hyperv_vms_guestinfos.py']},
+ 'name': 'hyperv_cluster',
+ 'title': 'Hyper-V Cluster Checks',
+ 'version': '3.3.19',
+ 'version.min_required': '2.3.0b1',
+ 'version.packaged': '2.4.0p31',
+ 'version.usable_until': '2.5.0b1'}

@@ -1,0 +1,19 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': '2.0.0 - modification that the parameters are included and '
+                'working\n'
+                '2.3.0 - CMK 2.3 ready\n'
+                '2.3.1 - discovery ignores entries without name\n'
+                '2.3.2 - changed check to last contact time from last update '
+                'time\n'
+                '2.4.0 - ported to CMK 2.3 API\n'
+                '2.4.2 - try to fix old params\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master/check%20plugins%202.3/fortigate_update',
+ 'files': {'cmk_addons_plugins': ['fortigate_update/agent_based/fortigate_update.py',
+                                  'fortigate_update/rulesets/fortigate_updates.py']},
+ 'name': 'fortigate_update',
+ 'title': 'Fortigate Update',
+ 'version': '2.4.2',
+ 'version.min_required': '2.3.0b1',
+ 'version.packaged': '2.4.0',
+ 'version.usable_until': None}

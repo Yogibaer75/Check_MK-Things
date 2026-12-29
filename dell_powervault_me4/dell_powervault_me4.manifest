@@ -1,0 +1,42 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'Basic Monitoring for Dell/EMC Powervault ME4 Storage '
+                'devices.\n'
+                '2.2 - python path corrected in special agent for python3\n'
+                '        disk check set to the right check parameters for '
+                'temperature checks\n'
+                '2.3 - global hot spare status is ok for disks\n'
+                '2.4 - disks check now uses TempParamDict as params\n'
+                '2.5 - set user/pw hash to sha256\n'
+                '3.0.0 - ported to CMK 2.2\n'
+                '3.1.0 - prevent crashes if no data is present\n'
+                '3.3.0 - changes to be CMK 2.3 rdy\n'
+                '3.3.1 - writing json data fixed in special agent\n'
+                '3.3.2 - added option for certificate verification\n'
+                '3.4.0 - ported to CMK 2.3 API\n'
+                '3.4.3 - bug fix for passwords from password store - thx '
+                'aeckstein\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master/check%20plugins%202.3/dell_powervault_me4',
+ 'files': {'cmk_addons_plugins': ['dell_powervault_me4/agent_based/dell_powervault_me4_controller_statistics.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_controllers.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_disks.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_fans.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_frus.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_pools.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_ports.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_power_supplies.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_sensor_status.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_system.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_volume_statistics.py',
+                                  'dell_powervault_me4/agent_based/dell_powervault_me4_volumes.py',
+                                  'dell_powervault_me4/lib.py',
+                                  'dell_powervault_me4/libexec/agent_dellpowervault',
+                                  'dell_powervault_me4/rulesets/dell_powervault_datasource_programs.py',
+                                  'dell_powervault_me4/server_side_calls/agent_dellpowervault.py',
+                                  'dell_powervault_me4/special_agents/agent_dellpowervault.py']},
+ 'name': 'dell_powervault_me4',
+ 'title': 'Dell/EMC Powervault ME4 Storage Checks',
+ 'version': '3.4.3',
+ 'version.min_required': '2.3.0b1',
+ 'version.packaged': '2.4.0b5',
+ 'version.usable_until': None}

@@ -1,0 +1,35 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'Basic Oracle ILOM checks for\n'
+                ' - temperature\n'
+                ' - fan\n'
+                ' - voltage\n'
+                ' - other sensors\n'
+                ' - subsystem problems\n'
+                '\n'
+                'At the moment own parameters can only be defined for the '
+                'temperature check.\n'
+                'The other checks can only use the parameters from the '
+                'device.\n'
+                '\n'
+                '1.0 - first release\n'
+                '2.0 - check migrated to CMK 2.0\n'
+                '2.1.0 - migrated to CMK 2.3\n'
+                '2.1.1 - added parameters for other sensors than temperature\n'
+                '2.2.0 - ported to CMK 2.3 API\n'
+                '2.2.1 - fixed levels parameter bug\n'
+                '2.3.0 - rework level handling\n'
+                '2.3.1 - typo\n'
+                '2.4.0 - add problems per subsystem by '
+                'https://github.com/meni2029\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
+ 'files': {'cmk_addons_plugins': ['oracle_ilom/agent_based/oracle_ilom.py',
+                                  'oracle_ilom/lib.py',
+                                  'oracle_ilom/rulesets/oracle_ilom_parameters.py',
+                                  'oracle_ilom/agent_based/oracle_ilom_problems.py']},
+ 'name': 'oracle_ilom',
+ 'title': 'Oracle ILOM Checks',
+ 'version': '2.4.0',
+ 'version.min_required': '2.3.0b1',
+ 'version.packaged': '2.4.0p19',
+ 'version.usable_until': None}

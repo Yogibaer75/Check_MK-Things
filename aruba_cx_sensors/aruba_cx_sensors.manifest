@@ -1,0 +1,28 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'Checks the state of PSU, temperature and fans on Aruba CX 6k '
+                'switches.\n'
+                '\n'
+                'Only the temperature check can be configured.\n'
+                'For PSU and fans only the ok state is known at the moment.\n'
+                '\n'
+                '1.0.0 - initial release\n'
+                '1.1.0 - detect all CX series switches\n'
+                '2.3.0 - CMK 2.3 ready\n'
+                '2.4.0 - migrated to CMK 2.3 check API\n'
+                '2.4.1 - wrong import in utils fixed\n'
+                '2.4.2 - cleaned relative imports\n'
+                '2.4.3 - wrong levels check fixed\n'
+                "2.4.4 - don't discover empty fans\n"
+                '2.4.5 - removed temperature check as it is included with CMK '
+                '2.4\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master/check%20plugins%202.3/aruba_cx_sensors',
+ 'files': {'cmk_addons_plugins': ['aruba_cx_sensors/agent_based/aruba_cx_fan.py',
+                                  'aruba_cx_sensors/agent_based/aruba_cx_psu.py',
+                                  'aruba_cx_sensors/lib.py']},
+ 'name': 'aruba_cx_sensors',
+ 'title': 'Aruba CX 6k Sensor Status',
+ 'version': '2.4.5',
+ 'version.min_required': '2.4.0b1',
+ 'version.packaged': '2.4.0p19',
+ 'version.usable_until': None}

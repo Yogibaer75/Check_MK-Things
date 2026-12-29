@@ -1,0 +1,13 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': '1.0.0 first test environmux minilx sensors\n'
+                '1.0.1 small bug in discovery\n'
+                '1.0.2 humidity has no exponent\n',
+ 'download_url': '',
+ 'files': {'cmk_addons_plugins': ['environmux/agent_based/environmux_minilx.py']},
+ 'name': 'environmux_minilx',
+ 'title': 'Environmux MiniLX',
+ 'version': '1.0.2',
+ 'version.min_required': '2.3.0p33',
+ 'version.packaged': '2.3.0p33',
+ 'version.usable_until': None}

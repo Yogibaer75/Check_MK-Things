@@ -1,0 +1,14 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'Fixes the Prism special agent problem with the not working \n'
+                'included "API" functions\n'
+                '\n'
+                '1.0.1 - update to p5 - only ssl validation problem left\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
+ 'files': {'agents': ['special/agent_prism', 'special/agent_prism.py']},
+ 'name': 'prism_fix',
+ 'title': 'Fix for Prism special agent',
+ 'version': '1.0.1',
+ 'version.min_required': '2.3.0p5',
+ 'version.packaged': '2.3.0p5',
+ 'version.usable_until': '2.3.0p99'}

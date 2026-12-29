@@ -1,0 +1,30 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'HPE 3par agent what uses SSH to retrieve different\n'
+                'informations from the storage.\n'
+                '\n'
+                '1.0.0 - first ported version from old pre 1.6 checks and '
+                'agents\n'
+                '1.0.1 - bug in agent output decoding solved\n'
+                '2.3.0 - fully converted to CMK 2.3 API\n'
+                '2.3.1 - moved to new path\n'
+                '2.3.2 - fix for wrong import path after change of plugin '
+                'location\n'
+                '2.3.3 - fixed parse function for some checks\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
+ 'files': {'cmk_addons_plugins': ['threepar_ssh/agent_based/3par_cage.py',
+                                  'threepar_ssh/agent_based/3par_ld.py',
+                                  'threepar_ssh/agent_based/3par_node.py',
+                                  'threepar_ssh/agent_based/3par_pd.py',
+                                  'threepar_ssh/agent_based/3par_ps.py',
+                                  'threepar_ssh/agent_based/3par_vv.py',
+                                  'threepar_ssh/libexec/agent_threepar_ssh',
+                                  'threepar_ssh/rulesets/datasource_program.py',
+                                  'threepar_ssh/server_side_calls/special_agent.py',
+                                  'threepar_ssh/special_agents/agent_threepar_ssh.py']},
+ 'name': 'hpe_3par_ssh',
+ 'title': 'HPE 3par SSH special agent',
+ 'version': '2.3.3',
+ 'version.min_required': '2.3.0p1',
+ 'version.packaged': '2.3.0p34',
+ 'version.usable_until': '2.4.0b1'}

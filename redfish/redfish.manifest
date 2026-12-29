@@ -1,0 +1,147 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': '2.3.20 - fast alles nach 2.3 migriert\n'
+                '2.3.21 - small API changes\n'
+                '2.3.22 - last migration for special agent rule\n'
+                '2.3.23 - file renaming\n'
+                '2.3.24 - all migrated - only password cannot entered '
+                'correctly in rule (hidden)\n'
+                '2.3.25 - update daily build\n'
+                '2.3.26 - migration for the last API v2 changes\n'
+                '2.3.28 - HDD/raid controller discovery improved\n'
+                '              multi system is now possible (blade chassis)\n'
+                '2.3.29 - Temp, PSU and Fan also multi system aware\n'
+                '2.3.30 - ignore offline interfaces\n'
+                '2.3.31 - 2.3b1 ready and discovery fix for drives and '
+                'volumes\n'
+                '2.3.32 - ruleset changes for 2.3.0b4\n'
+                '2.3.33 - fixed bug for iLO5 firmware 3.0 and newer to detect '
+                'disk, controller and volumes and typo\n'
+                '2.3.35 - beta5 fixes\n'
+                '2.3.36 - beta6 fixes and typo fixes\n'
+                '2.3.37 - moved last file to new plugin folder structure\n'
+                '2.3.38 - fix SSC plugin if retries and timeout are selected\n'
+                '2.3.39 - exit code of special agent now reflects errors\n'
+                '2.3.40 - removed print statement\n'
+                "2.3.41 - explicitly don't try to fetch collections without "
+                'members\n'
+                '2.3.42 - added extra special agent for power equipment with '
+                'Redfish support\n'
+                '2.3.43 - fixed crash for components without state '
+                'information\n'
+                '2.3.44 - moved all files to addon folder\n'
+                '2.3.45 - forgotten paths from last patch fixed and outlets '
+                'without measurements working\n'
+                '2.3.46 - firmware inventory is back for HPE devices\n'
+                '2.3.47 - changed behaviour if data could not be fetched\n'
+                '2.3.48 - fixed exception in message decoding\n'
+                '2.3.49 - fixed firmware inventory for ilo4 & added dedicated '
+                'view for inventory & exception fix\n'
+                '2.3.50 - voltage sensor without names are ignored\n'
+                '2.3.51 - small naming modification for HW/SW inventory table\n'
+                '2.3.52 - firmware inventory for all vendors that use the path '
+                'UpdateService/FirmwareInventory\n'
+                '2.3.53 - standby Firmware is shown as ok\n'
+                '2.3.54 - fixed crash if no fans or temperatures exists in the '
+                'thermal section\n'
+                '2.3.55 - removed autoexpand for iLO4\n'
+                '2.3.56 - changed location of inventory view file\n'
+                '2.3.57 - add "StandbyOffline" to ignored states for discovery '
+                'of ethernet interfaces\n'
+                '2.3.58 - outlet names can be configured at discovery & '
+                'EnergykWh are shown for outlets\n'
+                '2.3.59 - ignore temperature sensors without reading at '
+                'discovery\n'
+                '2.3.60 - special agent fixed if user and password is used on '
+                'CLI\n'
+                '2.3.61 - small naming change in metric translation\n'
+                '2.3.62 - implemented caching for sections\n'
+                '2.3.63 - fixed some iLO specific HW/SW inventory problems\n'
+                '2.3.64 - bug fixed in processing cache files\n'
+                '2.3.65 - temp folder creating bug fixed\n'
+                '2.3.66 - added discovery option for physical ports '
+                '(Up/Down/Booth)\n'
+                '2.3.67 - implemented debug command line option for '
+                'configuration with setup\n'
+                '2.3.68 - ignore empty element from fetch list\n'
+                '2.3.69 - removed obsolete iLO4 firmware component\n'
+                '2.3.70 - fix crash if cached section is later disabled, '
+                'timeout for firmware increased to 40 seconds\n'
+                '2.3.71 - drive discovery on HPE drives also includes '
+                'controller id in item\n'
+                '2.3.72 - ssd life counters as metric\n'
+                '2.3.73 - service tag for Dell devices included inside the '
+                'System state details\n'
+                '2.3.74 - ignore drives without name\n'
+                '2.3.75 - firmware state disabled is ok\n'
+                '2.3.76 - fixed bug for HPE devices without manager in data\n'
+                '2.3.77 - fixed bug if voltages gone missing\n'
+                '2.3.78 - I think last version for CMK 2.3 - backported all '
+                'changes/fixes from 2.4 version\n'
+                ' - Inventory data\n'
+                ' - PDU status\n'
+                ' - Power consumption & redundancy\n'
+                ' - modifications to special agents for the new checks\n'
+                ' - HW/SW inventory same path for firmware and hardware '
+                'components\n'
+                ' - checks of storage controllers can be configured to be full '
+                'or rollup only\n'
+                ' - ignore some stupid device levels of 0 degrees on some HPE '
+                'temp sensors\n'
+                ' - same output for SSD utilization and SSD wear level --> '
+                'Media Life Left\n'
+                ' - Link state discovery for ethernet interfaces from @Ma7h1\n'
+                '2.3.79 - discovery option for drive item names\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
+ 'files': {'cmk_addons_plugins': ['redfish/agent_based/redfish_arraycontrollers.py',
+                                  'redfish/agent_based/redfish_arraycontrollers_generic.py',
+                                  'redfish/agent_based/redfish_arraycontrollers_hpe.py',
+                                  'redfish/agent_based/redfish_drives.py',
+                                  'redfish/agent_based/redfish_ethernetinterfaces.py',
+                                  'redfish/agent_based/redfish_fans.py',
+                                  'redfish/agent_based/redfish_logicaldrives.py',
+                                  'redfish/agent_based/redfish_mains.py',
+                                  'redfish/agent_based/redfish_memory.py',
+                                  'redfish/agent_based/redfish_memory_summary.py',
+                                  'redfish/agent_based/redfish_networkadapters.py',
+                                  'redfish/agent_based/redfish_networkports.py',
+                                  'redfish/agent_based/redfish_outlets.py',
+                                  'redfish/agent_based/redfish_physicaldrives.py',
+                                  'redfish/agent_based/redfish_power.py',
+                                  'redfish/agent_based/redfish_processors.py',
+                                  'redfish/agent_based/redfish_psu.py',
+                                  'redfish/agent_based/redfish_sensors.py',
+                                  'redfish/agent_based/redfish_storage.py',
+                                  'redfish/agent_based/redfish_system.py',
+                                  'redfish/agent_based/redfish_temperatures.py',
+                                  'redfish/agent_based/redfish_thermal.py',
+                                  'redfish/agent_based/redfish_voltage.py',
+                                  'redfish/agent_based/redfish_volumes.py',
+                                  'redfish/graphing/metrics.py',
+                                  'redfish/graphing/perfometer.py',
+                                  'redfish/lib.py',
+                                  'redfish/libexec/agent_redfish',
+                                  'redfish/libexec/agent_redfish_power',
+                                  'redfish/rulesets/datasource_program.py',
+                                  'redfish/server_side_calls/special_agent.py',
+                                  'redfish/special_agents/agent_redfish.py',
+                                  'redfish/special_agents/agent_redfish_power.py',
+                                  'redfish/tools.py',
+                                  'redfish/agent_based/inv_redfish_firmware.py',
+                                  'redfish/graphing/translation.py',
+                                  'redfish/rulesets/redfish_outlets.py',
+                                  'redfish/rulesets/redfish_ethernetinterfaces.py',
+                                  'redfish/agent_based/inventory_redfish_data.py',
+                                  'redfish/agent_based/redfish_pdus.py',
+                                  'redfish/agent_based/redfish_power_consumption.py',
+                                  'redfish/agent_based/redfish_power_redundancy.py',
+                                  'redfish/graphing/power_metrics.py',
+                                  'redfish/rulesets/redfish_storage.py',
+                                  'redfish/rulesets/redfish_drives.py'],
+           'web': ['plugins/views/inv_redfish_firmware.py']},
+ 'name': 'redfish',
+ 'title': 'Redfish Restful API Checks',
+ 'version': '2.3.79',
+ 'version.min_required': '2.3.0b6',
+ 'version.packaged': '2.3.0p42',
+ 'version.usable_until': '2.4.0b1'}

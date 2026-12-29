@@ -1,0 +1,14 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': '2.3.0 - migrated to CMK 2.3 API\n2.3.1 - fixed import error\n',
+ 'download_url': '',
+ 'files': {'agents': ['plugins/fail2ban'],
+           'cmk_addons_plugins': ['fail2ban/agent_based/fail2ban.py',
+                                  'fail2ban/graphing/fail2ban.py',
+                                  'fail2ban/rulesets/fail2ban.py']},
+ 'name': 'fail2ban',
+ 'title': 'Fail2Ban Plugin',
+ 'version': '2.3.1',
+ 'version.min_required': '2.3.0b1',
+ 'version.packaged': '2.4.0b5',
+ 'version.usable_until': None}

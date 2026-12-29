@@ -1,0 +1,47 @@
+{'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
+           'andreas.doehler@gmail.com)',
+ 'description': 'Extensions to the current Redfish checks (CMK 2.4.0p18)\n'
+                'Changes are submitted as PR to the github Repo\n'
+                '\n'
+                '- Inventory data\n'
+                '- PDU status\n'
+                '- Power consumption & redundancy\n'
+                '- modifications to special agents for the new checks\n'
+                '- HW/SW inventory same path for firmware and hardware '
+                'components\n'
+                '- checks of storage controllers can be configured to be full '
+                'or rollup only\n'
+                '- ignore some stupid device levels of 0 degrees on some HPE '
+                'temp sensors\n'
+                '- same output for SSD utilization and SSD wear level --> '
+                'Media Life Left\n'
+                '- Link state discovery for ethernet interfaces from @Ma7h1\n'
+                '- discovery option for drive item names\n'
+                '- discovery option for volume item names\n',
+ 'download_url': '',
+ 'files': {'cmk_plugins': ['redfish/agent_based/redfish_power_consumption.py',
+                           'redfish/agent_based/redfish_power_redundancy.py',
+                           'redfish/agent_based/redfish_storage.py',
+                           'redfish/agent_based/redfish_system.py',
+                           'redfish/graphing/power_metrics.py',
+                           'redfish/agent_based/inventory_redfish_data.py',
+                           'redfish/agent_based/redfish_pdus.py',
+                           'redfish/special_agents/agent_redfish.py',
+                           'redfish/special_agents/agent_redfish_power.py',
+                           'redfish/agent_based/inv_redfish_firmware.py',
+                           'redfish/rulesets/redfish_storage.py',
+                           'redfish/lib.py',
+                           'redfish/agent_based/redfish_physicaldrives.py',
+                           'redfish/agent_based/redfish_ethernetinterfaces.py',
+                           'redfish/py.typed',
+                           'redfish/rulesets/redfish_ethernetinterfaces.py',
+                           'redfish/agent_based/redfish_drives.py',
+                           'redfish/rulesets/redfish_drives.py',
+                           'redfish/agent_based/redfish_volumes.py',
+                           'redfish/rulesets/redfish_volumes.py']},
+ 'name': 'redfish_extensions',
+ 'title': 'Redfish Extensions',
+ 'version': '1.3.9',
+ 'version.min_required': '2.4.0b1',
+ 'version.packaged': '2.4.0p21',
+ 'version.usable_until': None}
