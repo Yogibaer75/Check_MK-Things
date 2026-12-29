@@ -2,12 +2,13 @@
            'andreas.doehler@gmail.com)',
  'description': '1.0.0 first test environmux minilx sensors\n'
                 '1.0.1 small bug in discovery\n'
-                '1.0.2 humidity has no exponent\n',
- 'download_url': '',
- 'files': {'cmk_addons_plugins': ['environmux/agent_based/environmux_minilx.py']},
+                '1.0.2 humidity has no exponent\n'
+                '1.1.0 - CMK 2.5 import paths\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
+ 'files': {'cmk_addons_plugins': ['environmux_minilx/agent_based/environmux_minilx.py']},
  'name': 'environmux_minilx',
  'title': 'Environmux MiniLX',
- 'version': '1.0.2',
- 'version.min_required': '2.3.0p33',
- 'version.packaged': '2.3.0p33',
- 'version.usable_until': None}
+ 'version': '1.1.0',
+ 'version.min_required': '2.5.0b1',
+ 'version.packaged': 'cmk-mkp-tool 3.0.0',
+ 'version.usable_until': '3.1.0b1'}

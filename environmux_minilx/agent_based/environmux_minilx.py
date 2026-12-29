@@ -6,7 +6,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from cmk.agent_based.v2 import CheckPlugin, SimpleSNMPSection, SNMPTree, startswith, StringTable
-from cmk.plugins.lib.enviromux import (
+from cmk.plugins.enviromux.lib import (
     check_enviromux_humidity,
     check_enviromux_temperature,
     discover_enviromux_humidity,
