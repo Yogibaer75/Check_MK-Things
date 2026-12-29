@@ -11,7 +11,7 @@
 #  0    srv-bk23      NB_CAT_HOT       Full_Day_B srv-bk23    09/23/2025 16:00:28
 
 import datetime
-from typing import List, NamedTuple, Mapping, Any
+from typing import List, NamedTuple
 
 from cmk.agent_based.v2 import (
     AgentSection,
@@ -65,7 +65,7 @@ def discovery_netbackup_jobs(section: Section) -> DiscoveryResult:
         yield Service()
 
 
-def check_netbackup_jobs(params: Mapping[str, Any], section: Section) -> CheckResult:
+def check_netbackup_jobs(section: Section) -> CheckResult:
     """check the status of the last installed updates"""
     if not any(section):
         yield Result(
@@ -121,9 +121,7 @@ def check_netbackup_jobs(params: Mapping[str, Any], section: Section) -> CheckRe
 check_plugin_netbackup_jobs = CheckPlugin(
     name="netbackup_jobs",
     service_name="Netbackup Job Status",
-    check_ruleset_name="netbackup_jobs",
     sections=["netbackup_jobs"],
-    check_default_parameters={},
     discovery_function=discovery_netbackup_jobs,
     check_function=check_netbackup_jobs,
 )
