@@ -18,7 +18,7 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | aruba_instant_wlan | Aruba Instant WLAN Checks | [1.3.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/aruba_instant_wlan) | [1.3.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/aruba_instant_wlan) |
 | bacs_battery | BACS Battery Checks | [2.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/bacs_battery) | [2.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/bacs_battery) |
 | cppm | CPPM Checks | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/cppm) | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/cppm) |
-| dell_powervault_me4 | Dell/EMC Powervault ME4 Storage Checks | [3.4.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/dell_powervault_me4) | - |
+| dell_powervault_me4 | Dell/EMC Powervault ME4 Storage Checks | [3.4.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/dell_powervault_me4) | [3.4.4](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/dell_powervault_me4) |
 | environmux_minilx | Environmux MiniLX | [1.0.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/environmux_minilx) | - |
 | extreme_hipath_wlc | Extreme HiPath WLC APs and Clients | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/extreme_hipath_wlc) | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/extreme_hipath_wlc) |
 | extreme_vsp_sensors | Extreme Networks VSP | [1.2.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/extreme_vsp_sensors) | - |
@@ -28,17 +28,17 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | huawei_wlc | Huawei WLC Check | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/huawei_wlc) | [1.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/huawei_wlc) |
 | hyperv_cluster | Hyper-V Cluster Checks | [3.3.19](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/hyperv) | [3.4.14](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/hyperv_cluster) |
 | macmon | MacMon Checks | [2.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/macmon) | - |
-| netbackup_jobs | Netbackup Jobs | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/netbackup_jobs) | - |
+| netbackup_jobs | Netbackup Jobs | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/netbackup_jobs) | [1.0.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/netbackup_jobs) |
 | npt | NPT Special Agent und Checks | [2.1.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/npt) | - |
 | nutanix | Fix for Prism special agent | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/nutanix) | - |
-| oracle_ilom | Oracle ILOM Checks | [2.4.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/oracle_ilom) | - |
+| oracle_ilom | Oracle ILOM Checks | [2.4.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/oracle_ilom) | [2.4.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/oracle_ilom) |
 | prism_v4 | Nutanix Prism v4 API Checks | - | [1.1.17](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/prism_v4) |
 | redfish | Redfish Restful API Checks | [2.3.79](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/redfish) | - |
 | redfish_extensions | Redfish Extensions | [1.3.9](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/redfish_extensions) | - |
 | sophosxg | SophosXG | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/sophosxg) | [2.4.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/sophosxg) |
-| threepar_ssh | HPE 3par SSH special agent | [2.3.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/threepar_ssh) | - |
+| threepar_ssh | HPE 3par SSH special agent | [2.3.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/threepar_ssh) | [2.3.4](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/threepar_ssh) |
 | win_firewall_status | Windows Firewall Status | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/win_firewall_status) | [2.4.5](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/win_firewall_status) |
-| windows_dedup | Windows Volume Deduplication Status | [1.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/windows_dedup) | - |
+| windows_dedup | Windows Volume Deduplication Status | [1.3.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/windows_dedup) | [1.3.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/windows_dedup) |
 | windows_patch_day | Windows Patch Day | [2.3.8](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/windows_patch_day) | [2.3.8](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/windows_patch_day) |
 
 The exact version requirements are listed in the readme of the branch.
