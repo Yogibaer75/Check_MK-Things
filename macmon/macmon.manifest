@@ -1,7 +1,9 @@
 {'author': 'Andreas Doehler (andreas.doehler@bechtle.com / '
            'andreas.doehler@gmail.com)',
- 'description': '2.0.0 ported to CMK 2.3\n2.1.0 ported to CMK 2.3 API\n',
- 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things/tree/master/check%20plugins%202.3/macmon',
+ 'description': '2.0.0 ported to CMK 2.3\n'
+                '2.1.0 ported to CMK 2.3 API\n'
+                '2.1.1 fixed agent crash if there are unauthorized devices\n',
+ 'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'cmk_addons_plugins': ['macmon/agent_based/macmon_unauth.py',
                                   'macmon/libexec/agent_macmon',
                                   'macmon/rulesets/macmon_special_agent.py',
@@ -9,7 +11,7 @@
                                   'macmon/special_agents/agent_macmon.py']},
  'name': 'macmon_checks',
  'title': 'MacMon Checks',
- 'version': '2.1.0',
+ 'version': '2.1.1',
  'version.min_required': '2.3.0b1',
  'version.packaged': '2.3.0p30',
- 'version.usable_until': None}
+ 'version.usable_until': '2.5.0b1'}

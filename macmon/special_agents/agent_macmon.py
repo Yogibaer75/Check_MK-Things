@@ -120,9 +120,11 @@ def agent_macmon_main(args: Args) -> None:
         final_data.setdefault(row["MAC"], row)
 
     print("<<<macmon_unauth:sep(124)>>>")
-    for line in final_data.items():
-        print(f"{final_data[line].get("MAC")}|{final_data[line].get("Last seen (IF)")}"
-              f"|{final_data[line].get("Network device")}|{final_data[line].get("IfIndex")}")
+    for device in final_data.values():
+        print(
+            f"{device.get('MAC')}|{device.get('Last seen (IF)')}"
+            f"|{device.get('Network device')}|{device.get('IfIndex')}"
+        )
 
 
 def main() -> None:

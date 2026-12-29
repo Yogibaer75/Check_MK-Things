@@ -21,7 +21,7 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [huawei_dorado](huawei_dorado/) | Huawei Dorado Storage Checks | 1.1.2 | 2.3.0b1 | - |
 | [huawei_wlc](huawei_wlc/) | Huawei WLC Check | 1.1.0 | 2.3.0b1 | - |
 | [hyperv](hyperv/) | Hyper-V Cluster Checks | 3.3.19 | 2.3.0b1 | 2.5.0b1 |
-| [macmon](macmon/) | MacMon Checks | 2.1.0 | 2.3.0b1 | - |
+| [macmon](macmon/) | MacMon Checks | 2.1.1 | 2.3.0b1 | 2.5.0b1 |
 | [netbackup_jobs](netbackup_jobs/) | Netbackup Jobs | 1.0.1 | 2.4.0b1 | - |
 | [npt](npt/) | NPT Special Agent und Checks | 2.1.3 | 2.4.0p19 | - |
 | [nutanix](nutanix/) | Fix for Prism special agent | 1.0.1 | 2.3.0p5 | 2.3.0p99 |
