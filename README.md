@@ -29,7 +29,7 @@ Checkmk extensions by Andreas Doehler. Each Checkmk version has its own branch:
 | hyperv_cluster | Hyper-V Cluster Checks | [3.3.19](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/hyperv) | [3.4.14](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/hyperv_cluster) |
 | macmon | MacMon Checks | [2.1.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/macmon) | - |
 | netbackup_jobs | Netbackup Jobs | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/netbackup_jobs) | [1.0.2](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/netbackup_jobs) |
-| npt | NPT Special Agent und Checks | [2.1.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/npt) | - |
+| npt | NPT Special Agent und Checks | [2.1.3](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/npt) | [2.3.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/npt) |
 | nutanix | Fix for Prism special agent | [1.0.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/nutanix) | - |
 | oracle_ilom | Oracle ILOM Checks | [2.4.0](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.3/oracle_ilom) | [2.4.1](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/oracle_ilom) |
 | prism_v4 | Nutanix Prism v4 API Checks | - | [1.1.17](https://github.com/Yogibaer75/Check_MK-Things/tree/cmk2.5/prism_v4) |
