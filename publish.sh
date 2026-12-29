@@ -13,7 +13,7 @@
 # After the next publish GitHub shows the pull request as merged.
 set -euo pipefail
 
-BRANCHES=(master cmk2.3 cmk2.5)
+BRANCHES=(master cmk2.3 cmk2.5 cmk3.0)
 MAX_SIZE=1000000
 
 PUSH=0; IGNORE=0
