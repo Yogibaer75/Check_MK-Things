@@ -15,7 +15,7 @@ from cmk.agent_based.v2 import (
     Service,
     State,
 )
-from cmk.plugins.hyperv_cluster.lib import merge_node_sections, parse_hyperv, Section
+from cmk.plugins.hyperv_cluster.lib import Section, merge_node_sections, parse_hyperv
 
 _NETWORK_STATES = {
     "Up": State.OK,

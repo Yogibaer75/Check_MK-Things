@@ -12,11 +12,11 @@ from cmk.agent_based.v2 import (
     CheckPlugin,
     CheckResult,
     DiscoveryResult,
-    get_value_store,
     Service,
+    get_value_store,
 )
-from cmk.plugins.hyperv_cluster.lib import merge_node_sections, parse_hyperv, Section
-from cmk.plugins.lib.df import df_check_filesystem_single, FILESYSTEM_DEFAULT_PARAMS
+from cmk.plugins.hyperv_cluster.lib import Section, merge_node_sections, parse_hyperv
+from cmk.plugins.lib.df import FILESYSTEM_DEFAULT_PARAMS, df_check_filesystem_single  # type: ignore[import]
 
 _MB = 1024.0 * 1024.0
 

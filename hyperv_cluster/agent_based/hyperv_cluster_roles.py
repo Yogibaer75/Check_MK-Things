@@ -16,7 +16,7 @@ from cmk.agent_based.v2 import (
     Service,
     State,
 )
-from cmk.plugins.hyperv_cluster.lib import parse_hyperv, Section
+from cmk.plugins.hyperv_cluster.lib import Section, parse_hyperv
 
 
 class RolesParams(TypedDict):

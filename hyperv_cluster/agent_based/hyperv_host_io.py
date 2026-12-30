@@ -13,13 +13,13 @@ from cmk.agent_based.v2 import (
     CheckPlugin,
     CheckResult,
     DiscoveryResult,
-    get_value_store,
     Result,
     Service,
     State,
+    get_value_store,
 )
-from cmk.plugins.hyperv_cluster.lib import parse_hyperv_io, Section
-from cmk.plugins.lib.diskstat import check_diskstat_dict
+from cmk.plugins.hyperv_cluster.lib import Section, parse_hyperv_io
+from cmk.plugins.lib.diskstat import check_diskstat_dict  # type: ignore[import]
 
 # agent counter name -> diskstat key
 _COUNTERS = {
