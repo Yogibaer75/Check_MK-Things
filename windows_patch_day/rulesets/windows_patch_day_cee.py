@@ -4,16 +4,16 @@
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from cmk.rulesets.v1 import Title, Label, Help
+from cmk.rulesets.v1 import Help, Label, Title
 from cmk.rulesets.v1.form_specs import (
     BooleanChoice,
     DefaultValue,
     DictElement,
     Dictionary,
     Integer,
+    List,
     MatchingScope,
     RegularExpression,
-    List,
 )
 from cmk.rulesets.v1.rule_specs import AgentConfig, Topic
 
