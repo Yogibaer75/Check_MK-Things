@@ -11,10 +11,10 @@ from cmk.rulesets.v1.form_specs import (
     InputHint,
     Integer,
     LevelDirection,
-    migrate_to_integer_simple_levels,
     SimpleLevels,
+    migrate_to_integer_simple_levels,
 )
-from cmk.rulesets.v1.rule_specs import CheckParameters, Topic, HostCondition
+from cmk.rulesets.v1.rule_specs import CheckParameters, HostCondition, Topic
 
 
 def _parameter_valuespec_windows_patch_day() -> Dictionary:

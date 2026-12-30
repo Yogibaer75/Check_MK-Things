@@ -4,25 +4,18 @@
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from cmk.rulesets.v1 import Title, Label, Help
+from cmk.rulesets.v1 import Help, Label, Title
 from cmk.rulesets.v1.form_specs import (
     BooleanChoice,
     DefaultValue,
     DictElement,
     Dictionary,
     Integer,
+    List,
     MatchingScope,
     RegularExpression,
-    List,
 )
 from cmk.rulesets.v1.rule_specs import AgentConfig, Topic
-
-
-def _migrate_deploy(value: object) -> dict[str, object]:
-    """rules created before version 2.3.0 have no "deploy" switch, None means disabled"""
-    if not isinstance(value, dict):
-        return {"deploy": bool(value)}
-    return value if "deploy" in value else {"deploy": True, **value}
 
 
 def _valuespec_agent_config_windows_patch_day():
@@ -33,7 +26,6 @@ def _valuespec_agent_config_windows_patch_day():
             "As option you can set the maximum amount of updates in history that should be transfered. It is also possible to"
             "filter unwanted update entries like the daily Windows Defender Pattern updates."
         ),
-        migrate=_migrate_deploy,
         elements={
             "deploy": DictElement(
                 parameter_form=BooleanChoice(
