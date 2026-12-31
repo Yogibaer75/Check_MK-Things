@@ -12,10 +12,10 @@ from cmk.rulesets.v1.form_specs import (  # type: ignore[import]
     InputHint,
     Integer,
     LevelDirection,
+    migrate_to_integer_simple_levels,
     ServiceState,
     SimpleLevels,
     String,
-    migrate_to_integer_simple_levels,
 )
 from cmk.rulesets.v1.rule_specs import (  # type: ignore[import]
     CheckParameters,

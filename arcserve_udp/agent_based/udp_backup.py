@@ -15,6 +15,7 @@ from typing import Any
 
 from cmk.agent_based.v2 import (  # type: ignore[import]
     AgentSection,
+    check_levels,
     CheckPlugin,
     CheckResult,
     DiscoveryResult,
@@ -22,7 +23,6 @@ from cmk.agent_based.v2 import (  # type: ignore[import]
     Service,
     State,
     StringTable,
-    check_levels,
 )
 
 

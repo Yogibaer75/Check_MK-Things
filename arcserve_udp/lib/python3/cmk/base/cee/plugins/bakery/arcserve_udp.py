@@ -8,8 +8,8 @@ from pathlib import Path
 from typing import Any
 
 from cmk.base.plugins.bakery.bakery_api.v1 import (  # type: ignore[import]
-    OS,
     FileGenerator,
+    OS,
     Plugin,
     register,
 )

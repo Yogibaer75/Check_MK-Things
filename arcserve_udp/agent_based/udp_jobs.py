@@ -16,15 +16,15 @@ from typing import Any
 
 from cmk.agent_based.v2 import (  # type: ignore[import]
     AgentSection,
+    check_levels,
     CheckPlugin,
     CheckResult,
     DiscoveryResult,
+    render,
     Result,
     Service,
     State,
     StringTable,
-    check_levels,
-    render,
 )
 
 
