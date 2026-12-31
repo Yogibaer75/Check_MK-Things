@@ -4,8 +4,8 @@
 # (c) Andreas Doehler 'andreas.doehler@bechtle.com'
 # License: GNU General Public License v2
 
-from cmk.rulesets.v1 import Help, Label, Title
-from cmk.rulesets.v1.form_specs import (
+from cmk.rulesets.v1 import Help, Label, Title  # type: ignore[import]
+from cmk.rulesets.v1.form_specs import (  # type: ignore[import]
     DictElement,
     Dictionary,
     List,
@@ -14,7 +14,7 @@ from cmk.rulesets.v1.form_specs import (
     String,
     validators,
 )
-from cmk.rulesets.v1.rule_specs import CheckParameters, HostCondition, Topic
+from cmk.rulesets.v1.rule_specs import CheckParameters, HostCondition, Topic  # type: ignore[import]
 
 
 def _migrate_tuple(value) -> dict:

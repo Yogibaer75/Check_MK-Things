@@ -4,10 +4,10 @@
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from typing import Any, Dict
 from pathlib import Path
+from typing import Any
 
-from cmk.base.plugins.bakery.bakery_api.v1 import (
+from cmk.base.plugins.bakery.bakery_api.v1 import (  # type: ignore[import]
     FileGenerator,
     OS,
     Plugin,
@@ -15,7 +15,7 @@ from cmk.base.plugins.bakery.bakery_api.v1 import (
 )
 
 
-def get_win_firewall_status_files(conf: Dict[str, Any]) -> FileGenerator:
+def get_win_firewall_status_files(conf: dict[str, Any]) -> FileGenerator:
     """select and integrate plugin into agent"""
     # rules created before version 2.4.0 contain only True or None
     deploy = conf.get("deploy") if isinstance(conf, dict) else conf

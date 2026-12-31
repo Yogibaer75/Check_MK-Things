@@ -12,9 +12,9 @@
 # Private|True|Block|Allow
 # Public|True|Block|Allow
 
-from typing import Any, Dict
+from typing import Any
 
-from cmk.agent_based.v2 import (
+from cmk.agent_based.v2 import (  # type: ignore[import]
     AgentSection,
     CheckPlugin,
     CheckResult,
@@ -25,7 +25,7 @@ from cmk.agent_based.v2 import (
     StringTable,
 )
 
-Section = Dict[str, Any]
+Section = dict[str, Any]
 
 
 def parse_win_firewall_status(string_table: StringTable) -> Section:
@@ -51,7 +51,7 @@ def discovery_win_firewall_status(section: Section) -> DiscoveryResult:
         yield Service()
 
 
-def _get_params(params: Dict[str, Any], profile) -> Dict[str, Any]:
+def _get_params(params: dict[str, Any], profile) -> dict[str, Any]:
     """get the profile parameters from params"""
     for element in params.get("profiles", []):
         if not element:
@@ -66,7 +66,7 @@ def _get_params(params: Dict[str, Any], profile) -> Dict[str, Any]:
     }
 
 
-def check_win_firewall_status(params: Dict[str, Any], section: Section) -> CheckResult:
+def check_win_firewall_status(params: dict[str, Any], section: Section) -> CheckResult:
     """check the firewall state compared to params"""
     for key, data in section.items():
         profile_params = _get_params(params, key)
