@@ -33,6 +33,7 @@ Every directory contains one plugin: the source files, the built MKP, its manife
 | [windows_patch_day](windows_patch_day/) | Windows Patch Day | `cmk_addons/plugins` |
 
 Plugins below `cmk/plugins` share the namespace of the plugins shipped with Checkmk and can override them.
+The directories `prism` and `prism_phase2` are no plugins of their own. They belong to `prism_v4` and hide the Prism plugins shipped with Checkmk.
 
 ## Installation
 

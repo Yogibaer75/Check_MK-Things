@@ -1,5 +1,7 @@
 # Migrated Prism API v1/v2 checks to API v4
 
+**Note:** From version 1.2.0 on (Checkmk 3.0 only) this package hides the Prism plugins shipped with Checkmk (`prism` and `prism_phase2`) as long as it is enabled. Hosts still using the built-in Nutanix Prism special agent rule get no data from it, please switch them to the v4 rule of this package. After disabling the package the built-in plugins are available again.
+
 Categories from sebastian.haeger@sva.de
 
 - 1.1.2 - added v4 special agent
