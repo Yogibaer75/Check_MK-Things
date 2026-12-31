@@ -4,18 +4,18 @@
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from cmk.rulesets.v1 import Title, Label, Help
-from cmk.rulesets.v1.form_specs import (
+from cmk.rulesets.v1 import Help, Label, Title  # type: ignore[import]
+from cmk.rulesets.v1.form_specs import (  # type: ignore[import]
     BooleanChoice,
     DefaultValue,
     DictElement,
     Dictionary,
     Integer,
+    List,
     MatchingScope,
     RegularExpression,
-    List,
 )
-from cmk.rulesets.v1.rule_specs import AgentConfig, Topic
+from cmk.rulesets.v1.rule_specs import AgentConfig, Topic  # type: ignore[import]
 
 
 def _migrate_deploy(value: object) -> dict[str, object]:
@@ -29,9 +29,10 @@ def _valuespec_agent_config_windows_patch_day():
     return Dictionary(
         title=Title("Windows Patch Day (Windows)"),
         help_text=Help(
-            "This will deploy the agent plugin <tt>windows_patch_day.ps1</tt> to check the Windows update installation time."
-            "As option you can set the maximum amount of updates in history that should be transfered. It is also possible to"
-            "filter unwanted update entries like the daily Windows Defender Pattern updates."
+            "This will deploy the agent plugin <tt>windows_patch_day.ps1</tt> to check the Windows "
+            "update installation time. As option you can set the maximum amount of updates in "
+            "history that should be transfered. It is also possible to filter unwanted update "
+            "entries like the daily Windows Defender Pattern updates."
         ),
         migrate=_migrate_deploy,
         elements={
@@ -51,7 +52,8 @@ def _valuespec_agent_config_windows_patch_day():
                 parameter_form=List(
                     title=Title("Unwanted updates (Prefix Match)"),
                     help_text=Help(
-                        "Prefix matching the begining of the installed update name. One line for every update."
+                        "Prefix matching the begining of the installed update name. "
+                        "One line for every update."
                     ),
                     element_template=RegularExpression(
                         title=Title("Pattern"),

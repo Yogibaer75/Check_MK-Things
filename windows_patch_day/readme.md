@@ -22,3 +22,6 @@ This plugin will read the patch history and shows installed patches for a given 
 - 2.3.7 - another small parsing problem with empty lines
 - 2.3.8 - small agent plugin fix for no updates existing in history
 - 2.3.9 - agent rules from older versions are migrated
+- 2.3.10 - HW/SW inventory: date and time of the last successful update in the new node Software > Operating system > Patchday, view "Patchday of Windows hosts" (Checkmk 2.5)
+- 2.3.11 - HW/SW inventory: date stored as text, format by rule "Windows patch day inventory" (ISO by default); view with kernel version and install date
+- 2.3.12 - removed file that is only working in 2.5

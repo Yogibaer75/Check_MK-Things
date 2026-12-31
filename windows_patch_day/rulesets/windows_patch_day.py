@@ -4,8 +4,8 @@
 # (c) Andreas Doehler <andreas.doehler@bechtle.com/andreas.doehler@gmail.com>
 # License: GNU General Public License v2
 
-from cmk.rulesets.v1 import Title
-from cmk.rulesets.v1.form_specs import (
+from cmk.rulesets.v1 import Title  # type: ignore[import]
+from cmk.rulesets.v1.form_specs import (  # type: ignore[import]
     DictElement,
     Dictionary,
     InputHint,
@@ -14,7 +14,7 @@ from cmk.rulesets.v1.form_specs import (
     migrate_to_integer_simple_levels,
     SimpleLevels,
 )
-from cmk.rulesets.v1.rule_specs import CheckParameters, Topic, HostCondition
+from cmk.rulesets.v1.rule_specs import CheckParameters, HostCondition, Topic  # type: ignore[import]
 
 
 def _parameter_valuespec_windows_patch_day() -> Dictionary:
