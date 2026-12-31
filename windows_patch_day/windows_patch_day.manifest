@@ -31,17 +31,27 @@
                 '2.3.7 - another small parsing problem with empty lines\n'
                 '2.3.8 - small agent plugin fix for no updates existing in '
                 'history\n'
-                '2.3.9 - agent rules from older versions are migrated\n',
+                '2.3.9 - agent rules from older versions are migrated\n'
+                '2.3.10 - HW/SW inventory: date and time of the last '
+                'successful update in the new node Software > Operating system '
+                '> Patchday, view "Patchday of Windows hosts" (Checkmk 2.5)\n'
+                '2.3.11 - HW/SW inventory: date stored as text, format by rule '
+                '"Windows patch day inventory" (ISO by default); view with '
+                'kernel version and install date\n'
+                '2.3.12 - removed file that is only working in 2.5\n',
  'download_url': 'https://github.com/Yogibaer75/Check_MK-Things',
  'files': {'agents': ['windows/cfg_examples/windows_patch_day.cfg',
                       'windows/plugins/windows_patch_day.ps1'],
            'cmk_addons_plugins': ['windows_patch_day/agent_based/windows_patch_day.py',
                                   'windows_patch_day/rulesets/windows_patch_day.py',
+                                  'windows_patch_day/rulesets/windows_patch_day_inventory.py',
                                   'windows_patch_day/rulesets/windows_patch_day_cee.py'],
-           'lib': ['check_mk/base/cee/plugins/bakery/windows_patch_day.py']},
+           'gui': ['views/inv_patchday_windows'],
+           'lib': ['python3/cmk/base/cee/plugins/bakery/windows_patch_day.py']},
  'name': 'windows_patch_day',
  'title': 'Windows Patch Day',
- 'version': '2.3.9',
+ 'version': '2.3.12',
  'version.min_required': '2.3.0b1',
- 'version.packaged': '2.4.0p18',
- 'version.usable_until': None}
+ 'version.packaged': '2.4.0p44',
+ 'version.usable_until': '2.5.0b1'}
+ 
