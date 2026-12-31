@@ -19,3 +19,4 @@ Categories from sebastian.haeger@sva.de
 - 1.1.15 - logwatch feature for special agent - from sebastian.haeger@sva.de
 - 1.1.16 - semi automatic API version detection
 - 1.1.17 - host network - link speed can be configured with interface rule
+- 1.2.0 - Hide the Prism plugins shipped with Checkmk, add missing rulesets
